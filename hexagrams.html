@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The 64 I Ching Hexagrams: Meanings, Trigrams and Binary Codes | Holo-TDA</title>
+  <meta name="description" content="All 64 I Ching hexagrams in King Wen order with short meanings, lower/upper trigrams, 6-bit binary codes, twin and opposite hexagrams.">
+  <link rel="canonical" href="https://ichingtda.github.io/hexagrams.html">
+  <link rel="alternate" hreflang="en" href="https://ichingtda.github.io/hexagrams.html">
+  <link rel="alternate" hreflang="tr" href="https://ichingtda.github.io/tr/hexagrams.html">
+  <link rel="alternate" hreflang="es" href="https://ichingtda.github.io/es/hexagrams.html">
+  <link rel="alternate" hreflang="de" href="https://ichingtda.github.io/de/hexagrams.html">
+  <link rel="alternate" hreflang="fr" href="https://ichingtda.github.io/fr/hexagrams.html">
+  <link rel="alternate" hreflang="x-default" href="https://ichingtda.github.io/hexagrams.html">
+  <meta property="og:url" content="https://ichingtda.github.io/hexagrams.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="theme-color" content="#0B0F19">
+  <meta name="google-adsense-account" content="ca-pub-5756197105285606">
+  <script>
+  (function () {
+    try {
+      var supported = ["tr","es","de","fr"];
+      var saved = localStorage.getItem('holo-lang');
+      var target = saved;
+      if (!target) {
+        var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+        for (var i = 0; i < list.length; i++) {
+          var c = String(list[i] || '').slice(0, 2).toLowerCase();
+          if (c === 'en' || supported.indexOf(c) >= 0) { target = c; break; }
+        }
+      }
+      if (target && supported.indexOf(target) >= 0) location.replace(target + '/hexagrams.html' + location.hash);
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="page-grid">
+    <nav class="site-nav" aria-label="Site">
+      <a class="brand" href="index.html">HOLO-TDA</a>
+      <a href="hexagrams.html" aria-current="page">64 Hexagrams</a>
+      <a href="about.html">Method & About</a>
+      <a href="privacy.html">Privacy</a>
+      <label class="lang-picker"><span aria-hidden="true">🌐</span><span class="sr-only">Language</span>
+        <select aria-label="Language" onchange="try{localStorage.setItem('holo-lang',this.options[this.selectedIndex].getAttribute('data-lang'))}catch(e){};location.href=(this.value||'./')+location.hash"><option value="hexagrams.html" data-lang="en" selected>English</option><option value="tr/hexagrams.html" data-lang="tr">Türkçe</option><option value="es/hexagrams.html" data-lang="es">Español</option><option value="de/hexagrams.html" data-lang="de">Deutsch</option><option value="fr/hexagrams.html" data-lang="fr">Français</option></select>
+      </label>
+    </nav>
+    <header class="hero-header">
+      <span class="kicker">KING WEN SEQUENCE · 64 HEXAGRAMS</span>
+      <h1>The 64 Hexagrams</h1>
+      <p class="muted">Each hexagram has 6 lines, read from bottom to top as b₀…b₅ (1 = solid line/yang, 0 = broken line/yin). The bottom three lines form the <em>lower trigram</em>, the top three the <em>upper trigram</em>. The short readings are prompts for reflection inspired by traditional texts.</p>
+    </header>
+    <div class="ad-slot" data-ad-slot="" data-slot-name="top"></div>
+    <section aria-labelledby="tri-h">
+      <h2 id="tri-h" style="margin-bottom: var(--space-md);">The 8 Trigrams</h2>
+      <div class="table-wrap"><table class="prob"><thead><tr><th>Trigram</th><th>Bits (from bottom)</th><th>Image</th><th>Quality</th></tr></thead><tbody><tr><td>☳ Zhen</td><td class="mono-val">100</td><td>Thunder / Arousing</td><td>Wood / Initiative</td></tr><tr><td>☲ Li</td><td class="mono-val">101</td><td>Fire / Clarity</td><td>Fire / Visibility</td></tr><tr><td>☱ Dui</td><td class="mono-val">110</td><td>Lake / Joy &amp; Expression</td><td>Metal / Communication</td></tr><tr><td>☰ Qian</td><td class="mono-val">111</td><td>Heaven / The Creative</td><td>Metal / Will</td></tr><tr><td>☷ Kun</td><td class="mono-val">000</td><td>Earth / The Receptive</td><td>Earth / Containment</td></tr><tr><td>☵ Kan</td><td class="mono-val">010</td><td>Water / The Abyss</td><td>Water / Trial</td></tr><tr><td>☶ Gen</td><td class="mono-val">001</td><td>Mountain / Stillness</td><td>Earth / Boundary</td></tr><tr><td>☴ Xun</td><td class="mono-val">011</td><td>Wind / Gentle Penetration</td><td>Wood / Flexibility</td></tr></tbody></table></div>
+    </section>
+    <section aria-labelledby="hex-h">
+      <h2 id="hex-h" style="margin-bottom: var(--space-md);">Hexagrams</h2>
+      <div class="hexlist">
+      <article class="inset-card" id="h1">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#1</span>
+            <h3 style="margin-top:4px;">Qian — Creative Force</h3>
+            <div class="label-mono no-caps">111111 · Lower: ☰ Qian · Upper: ☰ Qian</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Pure creative potential and strong will. A decisive beginning in which the vision becomes clear before action.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h2">#2 Kun</a> · Full opposite: <a href="#h2">#2 Kun</a></p>
+      </article>
+      <article class="inset-card" id="h2">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#2</span>
+            <h3 style="margin-top:4px;">Kun — Receptive Earth</h3>
+            <div class="label-mono no-caps">000000 · Lower: ☷ Kun · Upper: ☷ Kun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Accommodating patience, harmony and a nourishing ground. Gathering strength by listening to the situation ripen instead of forcing it.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h1">#1 Qian</a> · Full opposite: <a href="#h1">#1 Qian</a></p>
+      </article>
+      <article class="inset-card" id="h3">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#3</span>
+            <h3 style="margin-top:4px;">Zhun — Difficulty at the Beginning</h3>
+            <div class="label-mono no-caps">100010 · Lower: ☳ Zhen · Upper: ☵ Kan</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">The initial chaos as a new order is born. Build supportive ties before taking root.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h4">#4 Meng</a> · Full opposite: <a href="#h50">#50 Ding</a></p>
+      </article>
+      <article class="inset-card" id="h4">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#4</span>
+            <h3 style="margin-top:4px;">Meng — Youthful Folly</h3>
+            <div class="label-mono no-caps">010001 · Lower: ☵ Kan · Upper: ☶ Gen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">A threshold of learning and searching for direction. Time to turn uncertainty into structured knowledge with patient discipline.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h3">#3 Zhun</a> · Full opposite: <a href="#h49">#49 Ge</a></p>
+      </article>
+      <article class="inset-card" id="h5">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#5</span>
+            <h3 style="margin-top:4px;">Xu — Waiting</h3>
+            <div class="label-mono no-caps">111010 · Lower: ☰ Qian · Upper: ☵ Kan</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Trusting the right timing to ripen. Nourish inner preparation instead of rushing.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h6">#6 Song</a> · Full opposite: <a href="#h35">#35 Jin</a></p>
+      </article>
+      <article class="inset-card" id="h6">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#6</span>
+            <h3 style="margin-top:4px;">Song — Conflict</h3>
+            <div class="label-mono no-caps">010111 · Lower: ☵ Kan · Upper: ☰ Qian</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Friction between inner depth and outer hardness. Let go of the need to be right and look for common ground.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h5">#5 Xu</a> · Full opposite: <a href="#h36">#36 Ming Yi</a></p>
+      </article>
+      <article class="inset-card" id="h7">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#7</span>
+            <h3 style="margin-top:4px;">Shi — The Army / Discipline</h3>
+            <div class="label-mono no-caps">010000 · Lower: ☵ Kan · Upper: ☷ Kun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Gathering scattered energy around one ethical and strategic centre. Managing chaos through inner order and responsible leadership.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h8">#8 Bi</a> · Full opposite: <a href="#h13">#13 Tong Ren</a></p>
+      </article>
+      <article class="inset-card" id="h8">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#8</span>
+            <h3 style="margin-top:4px;">Bi — Holding Together</h3>
+            <div class="label-mono no-caps">000010 · Lower: ☷ Kun · Upper: ☵ Kan</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Forming voluntary bonds around a central value. Keep channels of trust open so the network grows stronger.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h7">#7 Shi</a> · Full opposite: <a href="#h14">#14 Da You</a></p>
+      </article>
+      <article class="inset-card" id="h9">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#9</span>
+            <h3 style="margin-top:4px;">Xiao Chu — Small Taming</h3>
+            <div class="label-mono no-caps">111011 · Lower: ☰ Qian · Upper: ☴ Xun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Accumulating resources through small, careful steps before a big leap; gentle but persistent influence.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h10">#10 Lü</a> · Full opposite: <a href="#h16">#16 Yu</a></p>
+      </article>
+      <article class="inset-card" id="h10">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#10</span>
+            <h3 style="margin-top:4px;">Lü — Treading / Careful Steps</h3>
+            <div class="label-mono no-caps">110111 · Lower: ☱ Dui · Upper: ☰ Qian</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Conscious, measured progress at the edge of a powerful field. Passing through risk with courtesy and clear boundaries.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h9">#9 Xiao Chu</a> · Full opposite: <a href="#h15">#15 Qian</a></p>
+      </article>
+      <article class="inset-card" id="h11">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#11</span>
+            <h3 style="margin-top:4px;">Tai — Peace &amp; Flow</h3>
+            <div class="label-mono no-caps">111000 · Lower: ☰ Qian · Upper: ☷ Kun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Heaven and Earth meet in harmony. A fertile period in which inner intention and outer conditions feed each other.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h12">#12 Pi</a> · Full opposite: <a href="#h12">#12 Pi</a></p>
+      </article>
+      <article class="inset-card" id="h12">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#12</span>
+            <h3 style="margin-top:4px;">Pi — Standstill</h3>
+            <div class="label-mono no-caps">000111 · Lower: ☷ Kun · Upper: ☰ Qian</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">A breakdown of communication between upper and lower layers. Guard your inner principles and be patient before opening outward.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h11">#11 Tai</a> · Full opposite: <a href="#h11">#11 Tai</a></p>
+      </article>
+      <article class="inset-card" id="h13">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#13</span>
+            <h3 style="margin-top:4px;">Tong Ren — Fellowship</h3>
+            <div class="label-mono no-caps">101111 · Lower: ☲ Li · Upper: ☰ Qian</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Coming together with an open heart around a shared ideal. Cooperation that goes beyond narrow factions.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h14">#14 Da You</a> · Full opposite: <a href="#h7">#7 Shi</a></p>
+      </article>
+      <article class="inset-card" id="h14">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#14</span>
+            <h3 style="margin-top:4px;">Da You — Great Possession</h3>
+            <div class="label-mono no-caps">111101 · Lower: ☰ Qian · Upper: ☲ Li</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Clear vision combined with strong creative power. Managing your resources with generosity and responsibility.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h13">#13 Tong Ren</a> · Full opposite: <a href="#h8">#8 Bi</a></p>
+      </article>
+      <article class="inset-card" id="h15">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#15</span>
+            <h3 style="margin-top:4px;">Qian — Modesty</h3>
+            <div class="label-mono no-caps">001000 · Lower: ☶ Gen · Upper: ☷ Kun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Standing firm like an inner mountain while staying humble outwardly. A natural balance that wears away excess.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h16">#16 Yu</a> · Full opposite: <a href="#h10">#10 Lü</a></p>
+      </article>
+      <article class="inset-card" id="h16">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#16</span>
+            <h3 style="margin-top:4px;">Yu — Enthusiasm / Rhythm</h3>
+            <div class="label-mono no-caps">000100 · Lower: ☷ Kun · Upper: ☳ Zhen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Moving together with a shared rhythm and inspiration. Prepare to anchor enthusiasm in a lasting structure.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h15">#15 Qian</a> · Full opposite: <a href="#h9">#9 Xiao Chu</a></p>
+      </article>
+      <div class="ad-slot" data-ad-slot="" data-slot-name="list" style="grid-column: 1 / -1;"></div>
+      <article class="inset-card" id="h17">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#17</span>
+            <h3 style="margin-top:4px;">Sui — Following / Adapting</h3>
+            <div class="label-mono no-caps">100110 · Lower: ☳ Zhen · Upper: ☱ Dui</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Accompanying the flow of time with flexibility. Following the natural rhythm instead of rigid resistance.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h18">#18 Gu</a> · Full opposite: <a href="#h18">#18 Gu</a></p>
+      </article>
+      <article class="inset-card" id="h18">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#18</span>
+            <h3 style="margin-top:4px;">Gu — Repairing the Spoiled</h3>
+            <div class="label-mono no-caps">011001 · Lower: ☴ Xun · Upper: ☶ Gen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Clearing accumulated blockages at the root and restoring the system to health.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h17">#17 Sui</a> · Full opposite: <a href="#h17">#17 Sui</a></p>
+      </article>
+      <article class="inset-card" id="h19">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#19</span>
+            <h3 style="margin-top:4px;">Lin — Approach</h3>
+            <div class="label-mono no-caps">110000 · Lower: ☱ Dui · Upper: ☷ Kun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Growth and an expanding sphere of influence. Stay alert to possible cyclical declines while advancing.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h20">#20 Guan</a> · Full opposite: <a href="#h33">#33 Dun</a></p>
+      </article>
+      <article class="inset-card" id="h20">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#20</span>
+            <h3 style="margin-top:4px;">Guan — Contemplation</h3>
+            <div class="label-mono no-caps">000011 · Lower: ☷ Kun · Upper: ☴ Xun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Stepping back from action to watch the big picture from above. Grasping meaning deeply.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h19">#19 Lin</a> · Full opposite: <a href="#h34">#34 Da Zhuang</a></p>
+      </article>
+      <article class="inset-card" id="h21">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#21</span>
+            <h3 style="margin-top:4px;">Shi He — Biting Through</h3>
+            <div class="label-mono no-caps">100101 · Lower: ☳ Zhen · Upper: ☲ Li</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Resolving a concrete obstacle with a decisive and fair intervention; bringing clarity.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h22">#22 Bi</a> · Full opposite: <a href="#h48">#48 Jing</a></p>
+      </article>
+      <article class="inset-card" id="h22">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#22</span>
+            <h3 style="margin-top:4px;">Bi — Grace / Form</h3>
+            <div class="label-mono no-caps">101001 · Lower: ☲ Li · Upper: ☶ Gen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Essence shining through outer form and beauty. Expressing yourself without letting form overshadow substance.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h21">#21 Shi He</a> · Full opposite: <a href="#h47">#47 Kun</a></p>
+      </article>
+      <article class="inset-card" id="h23">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#23</span>
+            <h3 style="margin-top:4px;">Bo — Splitting Apart</h3>
+            <div class="label-mono no-caps">000001 · Lower: ☷ Kun · Upper: ☶ Gen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">An old structure falls away. Instead of resisting the collapse, protect the core and wait for renewal.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h24">#24 Fu</a> · Full opposite: <a href="#h43">#43 Guai</a></p>
+      </article>
+      <article class="inset-card" id="h24">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#24</span>
+            <h3 style="margin-top:4px;">Fu — Return</h3>
+            <div class="label-mono no-caps">100000 · Lower: ☳ Zhen · Upper: ☷ Kun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">The first spark of light returns after a dark cycle. Carefully protect the small, fresh beginning.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h23">#23 Bo</a> · Full opposite: <a href="#h44">#44 Gou</a></p>
+      </article>
+      <article class="inset-card" id="h25">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#25</span>
+            <h3 style="margin-top:4px;">Wu Wang — Innocence</h3>
+            <div class="label-mono no-caps">100111 · Lower: ☳ Zhen · Upper: ☰ Qian</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Acting with pure intention, free from calculation and manipulation. Trusting the natural order.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h26">#26 Da Chu</a> · Full opposite: <a href="#h46">#46 Sheng</a></p>
+      </article>
+      <article class="inset-card" id="h26">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#26</span>
+            <h3 style="margin-top:4px;">Da Chu — Great Taming</h3>
+            <div class="label-mono no-caps">111001 · Lower: ☰ Qian · Upper: ☶ Gen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Holding great energy within through discipline and letting it mature. Storing strength before a breakthrough.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h25">#25 Wu Wang</a> · Full opposite: <a href="#h45">#45 Cui</a></p>
+      </article>
+      <article class="inset-card" id="h27">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#27</span>
+            <h3 style="margin-top:4px;">Yi — Nourishment</h3>
+            <div class="label-mono no-caps">100001 · Lower: ☳ Zhen · Upper: ☶ Gen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Paying attention to what we feed our mind, body and relationships. Choosing quality input.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h28">#28 Da Guo</a> · Full opposite: <a href="#h28">#28 Da Guo</a></p>
+      </article>
+      <article class="inset-card" id="h28">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#28</span>
+            <h3 style="margin-top:4px;">Da Guo — Great Excess</h3>
+            <div class="label-mono no-caps">011110 · Lower: ☴ Xun · Upper: ☱ Dui</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">A critical point where the ridgepole bends to its limit. Bold, quick structural reorganisation is needed.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h27">#27 Yi</a> · Full opposite: <a href="#h27">#27 Yi</a></p>
+      </article>
+      <article class="inset-card" id="h29">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#29</span>
+            <h3 style="margin-top:4px;">Kan — The Abysmal Water</h3>
+            <div class="label-mono no-caps">010010 · Lower: ☵ Kan · Upper: ☵ Kan</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Passing through layered difficulties by flowing like water and keeping inner sincerity.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h30">#30 Li</a> · Full opposite: <a href="#h30">#30 Li</a></p>
+      </article>
+      <article class="inset-card" id="h30">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#30</span>
+            <h3 style="margin-top:4px;">Li — Fire / Clinging Brightness</h3>
+            <div class="label-mono no-caps">101101 · Lower: ☲ Li · Upper: ☲ Li</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Holding on to the right ground so the light can last. Clear awareness and sustainable inspiration.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h29">#29 Kan</a> · Full opposite: <a href="#h29">#29 Kan</a></p>
+      </article>
+      <article class="inset-card" id="h31">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#31</span>
+            <h3 style="margin-top:4px;">Xian — Influence / Attraction</h3>
+            <div class="label-mono no-caps">001110 · Lower: ☶ Gen · Upper: ☱ Dui</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">A magnetic resonance built with an open, receptive heart. The upside-down (rev) twin of #32 Heng; lively interaction.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h32">#32 Heng</a> · Full opposite: <a href="#h41">#41 Sun</a></p>
+      </article>
+      <article class="inset-card" id="h32">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#32</span>
+            <h3 style="margin-top:4px;">Heng — Duration / Persistence</h3>
+            <div class="label-mono no-caps">011100 · Lower: ☴ Xun · Upper: ☳ Zhen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Gentle inner penetration (Xun) meets dynamic outer movement (Zhen) in a long-lasting rhythm. A phase of building a steady axis and patient continuity rather than short-lived excitement.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h31">#31 Xian</a> · Full opposite: <a href="#h42">#42 Yi</a></p>
+      </article>
+      <article class="inset-card" id="h33">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#33</span>
+            <h3 style="margin-top:4px;">Dun — Strategic Retreat</h3>
+            <div class="label-mono no-caps">001111 · Lower: ☶ Gen · Upper: ☰ Qian</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Withdrawing consciously under pressure without exhausting your energy, while preserving your position.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h34">#34 Da Zhuang</a> · Full opposite: <a href="#h19">#19 Lin</a></p>
+      </article>
+      <article class="inset-card" id="h34">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#34</span>
+            <h3 style="margin-top:4px;">Da Zhuang — Great Power</h3>
+            <div class="label-mono no-caps">111100 · Lower: ☰ Qian · Upper: ☳ Zhen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Strong dynamism joined with the right moral axis. Using power with measure rather than brute force.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h33">#33 Dun</a> · Full opposite: <a href="#h20">#20 Guan</a></p>
+      </article>
+      <article class="inset-card" id="h35">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#35</span>
+            <h3 style="margin-top:4px;">Jin — Progress / Dawn</h3>
+            <div class="label-mono no-caps">000101 · Lower: ☷ Kun · Upper: ☲ Li</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Open, transparent and cooperative growth, like the sun rising above the horizon.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h36">#36 Ming Yi</a> · Full opposite: <a href="#h5">#5 Xu</a></p>
+      </article>
+      <article class="inset-card" id="h36">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#36</span>
+            <h3 style="margin-top:4px;">Ming Yi — Darkening of the Light</h3>
+            <div class="label-mono no-caps">101000 · Lower: ☲ Li · Upper: ☷ Kun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Protecting your inner clarity by keeping it hidden under hard outer conditions; quiet endurance.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h35">#35 Jin</a> · Full opposite: <a href="#h6">#6 Song</a></p>
+      </article>
+      <article class="inset-card" id="h37">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#37</span>
+            <h3 style="margin-top:4px;">Jia Ren — The Family / Inner Core</h3>
+            <div class="label-mono no-caps">101011 · Lower: ☲ Li · Upper: ☴ Xun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Strengthening your close circle and inner order. Consistency in the small circle spreads to the larger one.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h38">#38 Kui</a> · Full opposite: <a href="#h40">#40 Xie</a></p>
+      </article>
+      <article class="inset-card" id="h38">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#38</span>
+            <h3 style="margin-top:4px;">Kui — Opposition</h3>
+            <div class="label-mono no-caps">110101 · Lower: ☱ Dui · Upper: ☲ Li</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Different viewpoints pushing against each other. Resolve the large conflict by finding common ground in small steps.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h37">#37 Jia Ren</a> · Full opposite: <a href="#h39">#39 Jian</a></p>
+      </article>
+      <article class="inset-card" id="h39">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#39</span>
+            <h3 style="margin-top:4px;">Jian — Obstruction</h3>
+            <div class="label-mono no-caps">001010 · Lower: ☶ Gen · Upper: ☵ Kan</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">A critical passage with deep water (Kan) ahead and a still mountain (Gen) behind. Rather than forcing, turn inward, reassess, change strategy and seek wise guidance.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h40">#40 Xie</a> · Full opposite: <a href="#h38">#38 Kui</a></p>
+      </article>
+      <article class="inset-card" id="h40">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#40</span>
+            <h3 style="margin-top:4px;">Xie — Deliverance</h3>
+            <div class="label-mono no-caps">010100 · Lower: ☵ Kan · Upper: ☳ Zhen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">The moment tension releases and knots come undone. After the obstacle dissolves, drop unnecessary burdens and simplify.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h39">#39 Jian</a> · Full opposite: <a href="#h37">#37 Jia Ren</a></p>
+      </article>
+      <div class="ad-slot" data-ad-slot="" data-slot-name="list" style="grid-column: 1 / -1;"></div>
+      <article class="inset-card" id="h41">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#41</span>
+            <h3 style="margin-top:4px;">Sun — Decrease</h3>
+            <div class="label-mono no-caps">110001 · Lower: ☱ Dui · Upper: ☶ Gen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Simplifying excess to strengthen the essence. A conscious transfer of energy from the lower layer to the upper.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h42">#42 Yi</a> · Full opposite: <a href="#h31">#31 Xian</a></p>
+      </article>
+      <article class="inset-card" id="h42">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#42</span>
+            <h3 style="margin-top:4px;">Yi — Increase</h3>
+            <div class="label-mono no-caps">100011 · Lower: ☳ Zhen · Upper: ☴ Xun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Generous support flowing from above to below and rapid development. The full-opposite (comp) of #32 Heng.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h41">#41 Sun</a> · Full opposite: <a href="#h32">#32 Heng</a></p>
+      </article>
+      <article class="inset-card" id="h43">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#43</span>
+            <h3 style="margin-top:4px;">Guai — Breakthrough</h3>
+            <div class="label-mono no-caps">111110 · Lower: ☰ Qian · Upper: ☱ Dui</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Bringing accumulated tension to resolution through an open, honest decision.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h44">#44 Gou</a> · Full opposite: <a href="#h23">#23 Bo</a></p>
+      </article>
+      <article class="inset-card" id="h44">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#44</span>
+            <h3 style="margin-top:4px;">Gou — Coming to Meet</h3>
+            <div class="label-mono no-caps">011111 · Lower: ☴ Xun · Upper: ☰ Qian</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">An unexpected, strong influence knocks at the door. Keep your boundaries clear and stay balanced.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h43">#43 Guai</a> · Full opposite: <a href="#h24">#24 Fu</a></p>
+      </article>
+      <article class="inset-card" id="h45">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#45</span>
+            <h3 style="margin-top:4px;">Cui — Gathering Together</h3>
+            <div class="label-mono no-caps">000110 · Lower: ☷ Kun · Upper: ☱ Dui</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Resources and people concentrate around a shared centre. Prepare for the unexpected.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h46">#46 Sheng</a> · Full opposite: <a href="#h26">#26 Da Chu</a></p>
+      </article>
+      <article class="inset-card" id="h46">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#46</span>
+            <h3 style="margin-top:4px;">Sheng — Pushing Upward</h3>
+            <div class="label-mono no-caps">011000 · Lower: ☴ Xun · Upper: ☷ Kun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Organic, steady and unobstructed growth, like a seedling rising step by step from the soil toward the light.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h45">#45 Cui</a> · Full opposite: <a href="#h25">#25 Wu Wang</a></p>
+      </article>
+      <article class="inset-card" id="h47">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#47</span>
+            <h3 style="margin-top:4px;">Kun — Exhaustion / Oppression</h3>
+            <div class="label-mono no-caps">010110 · Lower: ☵ Kan · Upper: ☱ Dui</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">A test as outer resources shrink. A time when quiet inner character speaks rather than words.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h48">#48 Jing</a> · Full opposite: <a href="#h22">#22 Bi</a></p>
+      </article>
+      <article class="inset-card" id="h48">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#48</span>
+            <h3 style="margin-top:4px;">Jing — The Well</h3>
+            <div class="label-mono no-caps">011010 · Lower: ☴ Xun · Upper: ☵ Kan</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">An unchanging, deep source of nourishment. Remember to reach the source without breaking the vessel.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h47">#47 Kun</a> · Full opposite: <a href="#h21">#21 Shi He</a></p>
+      </article>
+      <article class="inset-card" id="h49">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#49</span>
+            <h3 style="margin-top:4px;">Ge — Revolution</h3>
+            <div class="label-mono no-caps">101110 · Lower: ☲ Li · Upper: ☱ Dui</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">The old shell has run its course. When the time comes, renew clearly and irreversibly.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h50">#50 Ding</a> · Full opposite: <a href="#h4">#4 Meng</a></p>
+      </article>
+      <article class="inset-card" id="h50">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#50</span>
+            <h3 style="margin-top:4px;">Ding — The Cauldron</h3>
+            <div class="label-mono no-caps">011101 · Lower: ☴ Xun · Upper: ☲ Li</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Raw experience cooked in the fire into higher wisdom and cultural value.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h49">#49 Ge</a> · Full opposite: <a href="#h3">#3 Zhun</a></p>
+      </article>
+      <article class="inset-card" id="h51">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#51</span>
+            <h3 style="margin-top:4px;">Zhen — Shock / Awakening</h3>
+            <div class="label-mono no-caps">100100 · Lower: ☳ Zhen · Upper: ☳ Zhen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Keeping your composure in a sudden shake-up and waking into awareness.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h52">#52 Gen</a> · Full opposite: <a href="#h57">#57 Xun</a></p>
+      </article>
+      <article class="inset-card" id="h52">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#52</span>
+            <h3 style="margin-top:4px;">Gen — Keeping Still</h3>
+            <div class="label-mono no-caps">001001 · Lower: ☶ Gen · Upper: ☶ Gen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Silencing mental noise and settling fully in the present; inner quiet and a sense of limits.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h51">#51 Zhen</a> · Full opposite: <a href="#h58">#58 Dui</a></p>
+      </article>
+      <article class="inset-card" id="h53">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#53</span>
+            <h3 style="margin-top:4px;">Jian — Gradual Progress</h3>
+            <div class="label-mono no-caps">001011 · Lower: ☶ Gen · Upper: ☴ Xun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Gaining a lasting place by climbing the natural steps one by one, without hurry.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h54">#54 Gui Mei</a> · Full opposite: <a href="#h54">#54 Gui Mei</a></p>
+      </article>
+      <article class="inset-card" id="h54">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#54</span>
+            <h3 style="margin-top:4px;">Gui Mei — The Marrying Maiden</h3>
+            <div class="label-mono no-caps">110100 · Lower: ☱ Dui · Upper: ☳ Zhen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">In an order shaped by circumstances, avoid hasty moves and keep the long term in view.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h53">#53 Jian</a> · Full opposite: <a href="#h53">#53 Jian</a></p>
+      </article>
+      <article class="inset-card" id="h55">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#55</span>
+            <h3 style="margin-top:4px;">Feng — Abundance / Peak</h3>
+            <div class="label-mono no-caps">101100 · Lower: ☲ Li · Upper: ☳ Zhen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">The peak of light and movement. Use the moment with clarity, knowing that shadows can approach at the summit.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h56">#56 Lü</a> · Full opposite: <a href="#h59">#59 Huan</a></p>
+      </article>
+      <article class="inset-card" id="h56">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#56</span>
+            <h3 style="margin-top:4px;">Lü — The Wanderer</h3>
+            <div class="label-mono no-caps">001101 · Lower: ☶ Gen · Upper: ☲ Li</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Moving flexibly, with measure and alertness, through a temporary environment.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h55">#55 Feng</a> · Full opposite: <a href="#h60">#60 Jie</a></p>
+      </article>
+      <article class="inset-card" id="h57">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#57</span>
+            <h3 style="margin-top:4px;">Xun — The Gentle</h3>
+            <div class="label-mono no-caps">011011 · Lower: ☴ Xun · Upper: ☴ Xun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Penetrating the deepest layers like wind: without force, but with persistence.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h58">#58 Dui</a> · Full opposite: <a href="#h51">#51 Zhen</a></p>
+      </article>
+      <article class="inset-card" id="h58">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#58</span>
+            <h3 style="margin-top:4px;">Dui — The Joyous</h3>
+            <div class="label-mono no-caps">110110 · Lower: ☱ Dui · Upper: ☱ Dui</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Sincere dialogue and mutual inspiration, like two lakes nourishing each other.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h57">#57 Xun</a> · Full opposite: <a href="#h52">#52 Gen</a></p>
+      </article>
+      <article class="inset-card" id="h59">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#59</span>
+            <h3 style="margin-top:4px;">Huan — Dispersion</h3>
+            <div class="label-mono no-caps">010011 · Lower: ☵ Kan · Upper: ☴ Xun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Rigid ego boundaries and ice melt and rejoin the flow.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h60">#60 Jie</a> · Full opposite: <a href="#h55">#55 Feng</a></p>
+      </article>
+      <article class="inset-card" id="h60">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#60</span>
+            <h3 style="margin-top:4px;">Jie — Limitation / Measure</h3>
+            <div class="label-mono no-caps">110010 · Lower: ☱ Dui · Upper: ☵ Kan</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Setting constructive rules and a sustainable rhythm that prevent excess.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h59">#59 Huan</a> · Full opposite: <a href="#h56">#56 Lü</a></p>
+      </article>
+      <article class="inset-card" id="h61">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#61</span>
+            <h3 style="margin-top:4px;">Zhong Fu — Inner Truth</h3>
+            <div class="label-mono no-caps">110011 · Lower: ☱ Dui · Upper: ☴ Xun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Perfect resonance between inner openness and sincerity and outer trust.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h62">#62 Xiao Guo</a> · Full opposite: <a href="#h62">#62 Xiao Guo</a></p>
+      </article>
+      <article class="inset-card" id="h62">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#62</span>
+            <h3 style="margin-top:4px;">Xiao Guo — Small Exceeding</h3>
+            <div class="label-mono no-caps">001100 · Lower: ☶ Gen · Upper: ☳ Zhen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Taking extra care with small details instead of big leaps.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h61">#61 Zhong Fu</a> · Full opposite: <a href="#h61">#61 Zhong Fu</a></p>
+      </article>
+      <article class="inset-card" id="h63">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#63</span>
+            <h3 style="margin-top:4px;">Ji Ji — After Completion</h3>
+            <div class="label-mono no-caps">101010 · Lower: ☲ Li · Upper: ☵ Kan</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">A moment of balance where everything is in its place; stay alert so disorder does not return.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h64">#64 Wei Ji</a> · Full opposite: <a href="#h64">#64 Wei Ji</a></p>
+      </article>
+      <article class="inset-card" id="h64">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#64</span>
+            <h3 style="margin-top:4px;">Wei Ji — Before Completion</h3>
+            <div class="label-mono no-caps">010101 · Lower: ☵ Kan · Upper: ☲ Li</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">The threshold of a new cycle. Cross the bridge without letting your attention slip on the last step.</p>
+        <p class="label-mono no-caps">King Wen twin: <a href="#h63">#63 Ji Ji</a> · Full opposite: <a href="#h63">#63 Ji Ji</a></p>
+      </article>
+      </div>
+    </section>
+    <footer class="footer-note">
+      <span>I Ching 6-bit binary space · Q₆ hypercube · K₄ symmetries · Vietoris-Rips persistent homology. For entertainment and education. <a href="index.html">Simulator</a> · <a href="about.html">Method & About</a> · <a href="privacy.html">Privacy</a></span>
+      <span class="label-mono">HOLO-TDA v3.0</span>
+    </footer>
+  </div>
+  <script src="assets/ads.js"></script>
+</body>
+</html>

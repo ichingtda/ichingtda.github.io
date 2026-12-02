@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yöntem ve Hakkında | Holo-TDA</title>
+  <meta name="description" content="Holo-TDA simülatörünün matematiği: üç para olasılıkları, Q₆ hiperküp, Hamming mesafesi, K₄ simetrileri ve Vietoris-Rips kalıcı homolojisi.">
+  <link rel="canonical" href="https://ichingtda.github.io/tr/about.html">
+  <link rel="alternate" hreflang="en" href="https://ichingtda.github.io/about.html">
+  <link rel="alternate" hreflang="tr" href="https://ichingtda.github.io/tr/about.html">
+  <link rel="alternate" hreflang="es" href="https://ichingtda.github.io/es/about.html">
+  <link rel="alternate" hreflang="de" href="https://ichingtda.github.io/de/about.html">
+  <link rel="alternate" hreflang="fr" href="https://ichingtda.github.io/fr/about.html">
+  <link rel="alternate" hreflang="x-default" href="https://ichingtda.github.io/about.html">
+  <meta property="og:url" content="https://ichingtda.github.io/tr/about.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="theme-color" content="#0B0F19">
+  <meta name="google-adsense-account" content="ca-pub-5756197105285606">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="page-grid">
+    <nav class="site-nav" aria-label="Site">
+      <a class="brand" href="index.html">HOLO-TDA</a>
+      <a href="hexagrams.html">64 Heksagram</a>
+      <a href="about.html" aria-current="page">Yöntem & Hakkında</a>
+      <a href="privacy.html">Gizlilik</a>
+      <label class="lang-picker"><span aria-hidden="true">🌐</span><span class="sr-only">Dil</span>
+        <select aria-label="Dil" onchange="try{localStorage.setItem('holo-lang',this.options[this.selectedIndex].getAttribute('data-lang'))}catch(e){};location.href=(this.value||'./')+location.hash"><option value="../about.html" data-lang="en">English</option><option value="../tr/about.html" data-lang="tr" selected>Türkçe</option><option value="../es/about.html" data-lang="es">Español</option><option value="../de/about.html" data-lang="de">Deutsch</option><option value="../fr/about.html" data-lang="fr">Français</option></select>
+      </label>
+    </nav>
+    <article class="prose">
+      <header class="hero-header">
+        <span class="kicker">YÖNTEM</span>
+        <h1>Bu araç ne yapar, ne yapmaz?</h1>
+      </header>
+      <p class="disclaimer"><strong>Kısaca:</strong> Holo-TDA, I Ching’in 64 heksagramını 6-bitlik vektörler olarak ele alıp bunlar üzerinde gerçek matematiksel hesaplar yapan eğitsel ve eğlenceli bir oyuncaktır. Para atışlarının sorunuzla bir bağı olduğunu veya geleceği öngördüğünü iddia etmez. Önemli kararlarınızı bu araca dayandırmayın.</p>
+
+      <h2>1. Üç para yöntemi</h2>
+      <p>Her atışta üç para atılır; yazı 2, tura 3 sayılır. Toplam 6, 7, 8 veya 9 olur. Paralar adil olduğunda olasılıklar şöyledir (tarayıcının kriptografik rastgele sayı üreteci kullanılır):</p>
+      <div class="table-wrap"><table class="prob">
+        <thead><tr><th>Toplam</th><th>Ad</th><th>Bit</th><th>Değişir mi?</th><th>Olasılık</th></tr></thead>
+        <tbody>
+          <tr><td>6</td><td>Eski Yin</td><td>0</td><td>Evet → 1</td><td>1/8</td></tr>
+          <tr><td>7</td><td>Genç Yang</td><td>1</td><td>Hayır</td><td>3/8</td></tr>
+          <tr><td>8</td><td>Genç Yin</td><td>0</td><td>Hayır</td><td>3/8</td></tr>
+          <tr><td>9</td><td>Eski Yang</td><td>1</td><td>Evet → 0</td><td>1/8</td></tr>
+        </tbody>
+      </table></div>
+      <p>Buna göre bir çizginin değişme olasılığı 1/4’tür; altı çizgide hiç değişen çizgi çıkmama olasılığı (3/4)⁶ ≈ %17,8’dir.</p>
+
+      <h2>2. Q₆ hiperküpü, XOR ve Hamming mesafesi</h2>
+      <p>Altı bitlik tüm diziler {0,1}⁶ kümesini oluşturur: 64 köşe. Yalnızca bir biti farklı olan köşeler kenarla bağlanınca 6-boyutlu hiperküp Q₆ elde edilir (64 · 6 / 2 = 192 kenar). Değişen çizgiler bir u vektörü verir ve hedef heksagram <code>h' = h ⊕ u</code> olur. İki heksagram arasındaki Hamming mesafesi d_H, farklı olan çizgi sayısıdır ve Q₆’daki en kısa yol uzunluğuna eşittir.</p>
+
+      <h2>3. K₄ simetrileri ve King Wen çiftleri</h2>
+      <p><code>rev</code> (baş aşağı çevirme) ve <code>comp</code> (tüm çizgileri tersine alma) birbirleriyle değişmeli ve kendilerinin tersi olan iki işlemdir; birim ve <code>comp∘rev</code> ile birlikte Klein 4-grubunu (K₄) oluştururlar. King Wen sıralamasında #1–#2, #3–#4, … #63–#64 çiftlerinin her biri şu kurala uyar: heksagram baş aşağı çevrilince değişiyorsa ikizi <code>rev(h)</code>, değişmiyorsa <code>comp(h)</code>’dir. Simülatör bu kuralı her sonuçta kontrol eder.</p>
+
+      <h2>4. Vietoris-Rips kalıcı homolojisi</h2>
+      <p>Her sonuç için küçük bir nokta bulutu kurulur: çekilen h, değişen çizgilerin aşağıdan yukarıya tek tek çevrilmesiyle geçilen ara durumlar, h' ve h’nin üç K₄ ikizi. Mesafe Hamming mesafesidir. Bir ε için, aralarındaki mesafe ≤ ε olan noktalar kenarla, üçlüleri üçgenle doldurulur (Vietoris-Rips kompleksi, 2-boyuta kadar). Z₂ katsayılı sınır matrisinin standart sütun indirgemesiyle kalıcılık çiftleri bulunur; barkoddaki her çubuk bir bileşenin (H₀) veya halkanın (H₁) doğduğu ve öldüğü ε değerlerini gösterir. Mesafeler tam sayı olduğundan değişimler yalnızca tam sayılarda olur.</p>
+
+      <h2>5. İç–dış uyum ve dört adımlı döngü</h2>
+      <p>İç–dış uyum, alt trigram ile üst trigram arasındaki Hamming mesafesidir (0–3). Dört adımlı döngü ise iki çizgiyi sırayla değiştirip geri alarak Q₆’da çizilen bir kare yüzdür. Her ikisi de basit ve şeffaf ölçülerdir; yorumları sembolik okumaya yardımcı olmak içindir.</p>
+
+      <h2>6. Neyi iddia etmiyoruz?</h2>
+      <ul>
+        <li>David Bohm’un “saklı düzen” kavramı burada yalnızca bir anlatı benzetmesidir; fiziksel bir mekanizma önerilmez.</li>
+        <li>Topolojik ölçümler küçük, sentetik bir nokta bulutuna aittir; kişisel durumunuz hakkında veri değildir.</li>
+        <li>Heksagram yorumları kültürel bir geleneğe dayanan düşünme önerileridir; tıbbi, hukuki veya finansal tavsiye değildir.</li>
+      </ul>
+
+      <h2>İletişim</h2>
+      <p>Öneri ve hata bildirimleri için: <a href="mailto:ichingas747@gmail.com">ichingas747@gmail.com</a></p>
+    </article>
+    <footer class="footer-note">
+      <span>I Ching 6-bit ikili uzayı · Q₆ hiperküp · K₄ simetrileri · Vietoris-Rips kalıcı homoloji. Eğlence ve eğitim amaçlıdır. <a href="index.html">Simülatör</a> · <a href="about.html">Yöntem & Hakkında</a> · <a href="privacy.html">Gizlilik</a></span>
+      <span class="label-mono">HOLO-TDA v3.0</span>
+    </footer>
+  </div>
+</body>
+</html>

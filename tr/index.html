@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Holo-TDA: Topolojik I Ching Simülatörü — 6 Para Atışı, Q₆ Hiperküp ve Kalıcı Homoloji</title>
+  <meta name="description" content="Üç para yöntemiyle I Ching heksagramı çekin; sonucu 6 boyutlu hiperküp (Q₆), Hamming mesafesi, simetriler ve Vietoris-Rips kalıcı homolojisi ile matematiksel olarak inceleyin.">
+  <link rel="canonical" href="https://ichingtda.github.io/tr/">
+  <link rel="alternate" hreflang="en" href="https://ichingtda.github.io/">
+  <link rel="alternate" hreflang="tr" href="https://ichingtda.github.io/tr/">
+  <link rel="alternate" hreflang="es" href="https://ichingtda.github.io/es/">
+  <link rel="alternate" hreflang="de" href="https://ichingtda.github.io/de/">
+  <link rel="alternate" hreflang="fr" href="https://ichingtda.github.io/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://ichingtda.github.io/">
+  <meta property="og:url" content="https://ichingtda.github.io/tr/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Holo-TDA: Topolojik I Ching Simülatörü">
+  <meta property="og:description" content="Üç para yöntemiyle I Ching heksagramı çekin; sonucu 6 boyutlu hiperküp (Q₆), Hamming mesafesi, simetriler ve Vietoris-Rips kalıcı homolojisi ile matematiksel olarak inceleyin.">
+  <meta name="theme-color" content="#0B0F19">
+  <meta name="google-adsense-account" content="ca-pub-5756197105285606">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="page-grid">
+    <nav class="site-nav" aria-label="Site">
+      <a class="brand" href="index.html" aria-current="page">HOLO-TDA</a>
+      <a href="hexagrams.html">64 Heksagram</a>
+      <a href="about.html">Yöntem & Hakkında</a>
+      <a href="privacy.html">Gizlilik</a>
+      <label class="lang-picker"><span aria-hidden="true">🌐</span><span class="sr-only">Dil</span>
+        <select aria-label="Dil" onchange="try{localStorage.setItem('holo-lang',this.options[this.selectedIndex].getAttribute('data-lang'))}catch(e){};location.href=(this.value||'./')+location.hash"><option value="../" data-lang="en">English</option><option value="../tr/" data-lang="tr" selected>Türkçe</option><option value="../es/" data-lang="es">Español</option><option value="../de/" data-lang="de">Deutsch</option><option value="../fr/" data-lang="fr">Français</option></select>
+      </label>
+    </nav>
+
+    <header class="hero-header hero-intro">
+      <span class="kicker">HOLO-TDA // Q₆ HİPERKÜP · HAMMING · K₄ SİMETRİ · KALICI HOMOLOJİ</span>
+      <h1 class="hook-title">Kadim I Ching’e bir soru sorun — cevabın altı boyutta şekillendiğini izleyin.</h1>
+      <p class="hook-lead">Üç para, altı atış, yaklaşık bir dakika. Üzerine düşünebileceğiniz klasik bir I Ching okuması alırsınız; üstüne hiçbir kâhinin vermediği bir şey: cevabınızın 64 olasılık arasında nerede durduğunu ve değişime ne kadar uzak olduğunu gösteren canlı bir harita.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-cta" onclick="startNow()">Hemen başla — ücretsiz</button>
+        <button type="button" class="btn btn-amber" onclick="loadReferencePreset()">Önce bir örnek gör</button>
+      </div>
+      <ul class="trust-row">
+        <li>✓ Ücretsiz, üyelik yok</li>
+        <li>✓ Sorunuz tarayıcınızdan dışarı çıkmaz</li>
+        <li>✓ Gerçek matematik, sınırlarını saklamadan</li>
+      </ul>
+
+      <section class="howto" aria-labelledby="howto-h">
+        <div class="howto-head">
+          <h2 id="howto-h">Nasıl kullanılır?</h2>
+          <span class="badge is-amber">⏱ 3 adım · yaklaşık 1 dakika</span>
+        </div>
+        <ol class="howto-grid">
+          <li class="howto-card"><span class="howto-num">1</span><div><h3>Sorunuzu yazın</h3><p>Aklınızdakini yazın ya da hazır örneklerden birine dokunun. Açık uçlu sorular (“Nasıl…?”) evet/hayır sorularından daha iyi sonuç verir.</p></div></li>
+          <li class="howto-card"><span class="howto-num">2</span><div><h3>Parayı 6 kez atın</h3><p>“Para At” düğmesine altı kez basın ya da tek seferde bitirmek için “Kalanları Hızlı Tamamla”yı kullanın. Her atış alttan yukarıya bir çizgi çizer.</p></div></li>
+          <li class="howto-card"><span class="howto-num">3</span><div><h3>Raporunuzu okuyun</h3><p>Katman 1’den başlayın: heksagramınız, dönüştüğü heksagram ve ikisinin anlamı. Katman 2–3 matematiği gösterir. Bağlantıyı paylaşabilir ya da raporu indirebilirsiniz.</p></div></li>
+        </ol>
+        <p class="howto-tip">💡 Sadece göz mü atıyorsunuz? “Önce bir örnek gör” düğmesi hazır bir raporu anında açar.</p>
+      </section>
+
+      <nav class="stepper-bar" aria-label="Simülasyon adımları">
+        <button type="button" id="pill-step-1" class="step-pill is-active" onclick="scrollToStep('step-1')"><span class="step-num">1</span><span>Soru & Niyet</span></button>
+        <button type="button" id="pill-step-2" class="step-pill" onclick="scrollToStep('step-2')"><span class="step-num">2</span><span>6 Para Atışı</span></button>
+        <button type="button" id="pill-step-3" class="step-pill" onclick="scrollToStep('step-3')"><span class="step-num">3</span><span>3 Katmanlı Rapor</span></button>
+      </nav>
+    </header>
+
+    <!-- AD 1: data-ad-slot = AdSense ad unit ID (empty = hidden) -->
+    <div class="ad-slot" data-ad-slot="" data-slot-name="top"></div>
+
+    <section id="step-1" aria-labelledby="step1-heading">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="badge">Adım 01 // Soru</span>
+          <h2 id="step1-heading">Sorunuzu Netleştirin</h2>
+        </div>
+        <button type="button" class="help-trigger" onclick="toggleTooltip('tip-bohm')">? Saklı Düzen metaforu</button>
+      </div>
+      <div id="tip-bohm" class="tooltip-drawer" hidden><strong>Bir metafor olarak:</strong> Fizikçi David Bohm, gözlenen dünyayı “açık düzen”, onun altındaki bütünsel yapıyı “saklı düzen” diye adlandırmıştı. Bu sitede bu kavramı yalnızca bir anlatı benzetmesi olarak kullanıyoruz: aklınızdaki açık uçlu soru, para atışıyla 64 olası durumdan birine “çöker”. Para atışlarının sorunuzla fiziksel bir bağı olduğunu iddia etmiyoruz.</div>
+
+      <div class="split-grid" style="margin-top: var(--space-md);">
+        <div class="glass-panel">
+          <label class="input-label" for="intent-input">Zihninizdeki soru veya durum</label>
+          <textarea id="intent-input" class="intent-textarea" maxlength="400" oninput="handleIntentChange(this.value)"></textarea>
+          <div class="chip-row">
+            <button type="button" class="intent-chip" onclick="applyIntentTemplate(0)">Süreklilik & Kariyer</button>
+            <button type="button" class="intent-chip" onclick="applyIntentTemplate(1)">İç Uyum & Dış Engel</button>
+            <button type="button" class="intent-chip" onclick="applyIntentTemplate(2)">Döngü Kırılımı</button>
+          </div>
+          <div id="q-check" class="q-check" role="alert" hidden>
+            <strong class="q-check-title">⚠ Sorunuz daha iyi sonuç verebilir</strong>
+            <ul id="q-issues"></ul>
+            <span class="label-mono">Şunlardan birini deneyin (tıklayınca yerleşir):</span>
+            <div id="q-suggestions" class="q-sugg-list"></div>
+            <div class="q-actions">
+              <button type="button" class="btn btn-ghost" onclick="proceedAnyway()">Yine de kendi sorumla devam et</button>
+            </div>
+          </div>
+          <ul class="onboarding-list">
+            <li><span class="onboarding-bullet">01 //</span><span><strong>Açık uçlu sorun:</strong> “evet/hayır” yerine bir sürecin nasıl ilerlediğini sorun.</span></li>
+            <li><span class="onboarding-bullet">02 //</span><span><strong>6 kez para atın:</strong> her atış aşağıdan (b₀) yukarıya (b₅) bir çizgi üretir; 6 ve 9 toplamları değişen çizgilerdir.</span></li>
+            <li><span class="onboarding-bullet">03 //</span><span><strong>3 katmanda okuyun:</strong> sembolik metin + gerçek matematiksel ölçümler.</span></li>
+          </ul>
+          <button type="button" class="btn" onclick="lockIntentionAndProceed()">Soruyu Kilitle & Adım 2’ye Geç</button>
+          <div id="intent-status" class="status-msg" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="glass-panel is-purple">
+          <span class="label-mono neon-purple">Çöküş Mimarisi</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Sorudan Q₆ Köşesine</h3>
+          <svg viewBox="0 0 380 260" width="100%" aria-hidden="true" style="display:block;">
+            <defs><marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--primary);"></path></marker></defs>
+            <circle cx="190" cy="64" r="46" fill="none" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"></circle>
+            <circle cx="190" cy="64" r="30" fill="none" stroke="var(--primary)" stroke-width="1.2" opacity="0.85"></circle>
+            <polygon points="190,26 223,83 157,83" fill="none" stroke="var(--secondary)" stroke-width="1" opacity="0.8"></polygon>
+            <text x="190" y="68" text-anchor="middle" fill="var(--on-surface)" font-family="Space Mono, monospace" font-size="11">SORU</text>
+            <line x1="150" y1="106" x2="178" y2="148" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="3 3"></line>
+            <line x1="230" y1="106" x2="202" y2="148" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="3 3"></line>
+            <line x1="190" y1="112" x2="190" y2="152" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#arrow-cyan)"></line>
+            <rect x="98" y="118" width="184" height="22" rx="3" fill="var(--surface-container-low)" stroke="var(--outline-variant)"></rect>
+            <text x="190" y="133" text-anchor="middle" fill="var(--primary)" font-family="Space Mono, monospace" font-size="10">6 ATIŞ = 6 BİT</text>
+            <rect x="65" y="160" width="250" height="82" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.2"></rect>
+            <text x="190" y="182" text-anchor="middle" fill="var(--secondary)" font-family="Space Mono, monospace" font-size="11" font-weight="700">h ∈ Q₆ = {0,1}⁶</text>
+            <text x="190" y="202" text-anchor="middle" fill="var(--on-surface)" font-family="Inter, sans-serif" font-size="11">64 köşeli, 192 kenarlı hiperküp</text>
+            <text x="190" y="222" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Space Mono, monospace" font-size="10">değişen çizgiler: h' = h ⊕ u</text>
+          </svg>
+          <p class="disclaimer" style="margin-top: var(--space-sm);"><strong>Not:</strong> Matematiksel değerler (bitler, mesafeler, simetriler, homoloji) gerçek hesaplardır. Heksagram yorumları geleneksel metinlerden esinlenmiş düşünme önerileridir; geleceği öngörmez.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="step-2" aria-labelledby="step2-heading">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="badge is-amber">Adım 02 // İkili Vektör (b₀ → b₅)</span>
+          <h2 id="step2-heading">6 Kez Para Atma</h2>
+        </div>
+        <span id="toss-counter-badge" class="badge"></span>
+      </div>
+
+      <div class="split-grid">
+        <div class="glass-panel is-amber">
+          <div class="coin-stage" aria-live="polite">
+            <div class="coin-unit"><svg id="coin-0" class="coin-svg" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2.5"></circle><rect x="30" y="30" width="20" height="20" fill="none" stroke="var(--primary)" stroke-width="1.8"></rect><text id="coin-0-txt" x="40" y="44" text-anchor="middle" fill="var(--on-surface)" font-family="Space Mono, monospace" font-size="12" font-weight="700">?</text></svg><span id="coin-0-lbl" class="coin-caption">—</span></div>
+            <div class="coin-unit"><svg id="coin-1" class="coin-svg" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2.5"></circle><rect x="30" y="30" width="20" height="20" fill="none" stroke="var(--primary)" stroke-width="1.8"></rect><text id="coin-1-txt" x="40" y="44" text-anchor="middle" fill="var(--on-surface)" font-family="Space Mono, monospace" font-size="12" font-weight="700">?</text></svg><span id="coin-1-lbl" class="coin-caption">—</span></div>
+            <div class="coin-unit"><svg id="coin-2" class="coin-svg" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2.5"></circle><rect x="30" y="30" width="20" height="20" fill="none" stroke="var(--primary)" stroke-width="1.8"></rect><text id="coin-2-txt" x="40" y="44" text-anchor="middle" fill="var(--on-surface)" font-family="Space Mono, monospace" font-size="12" font-weight="700">?</text></svg><span id="coin-2-lbl" class="coin-caption">—</span></div>
+          </div>
+          <div class="toss-controls">
+            <button type="button" id="btn-toss-one" class="btn btn-amber" onclick="tossCoinsOnce()"></button>
+            <button type="button" id="btn-toss-all" class="btn" onclick="completeAllTosses()">Kalanları Hızlı Tamamla</button>
+            <button type="button" class="btn btn-ghost" onclick="resetSimulation(this)">Ritüeli Sıfırla</button>
+          </div>
+          <div class="last-toss-readout">
+            <div>
+              <span class="label-mono">Son Atış</span>
+              <div id="last-toss-desc" style="font-size: 0.92rem;"></div>
+            </div>
+            <span id="last-toss-sum" class="badge">—</span>
+          </div>
+          <div style="margin-top: var(--space-lg);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-xs);">
+              <span class="label-mono neon-cyan">Q₆ izdüşümü (sütun = 1 sayısı)</span>
+              <span id="q6-vector-readout" class="mono-val" style="font-size:0.85rem; color: var(--secondary);">h = (?,?,?,?,?,?)</span>
+            </div>
+            <div id="q6-viz-box" class="q6-viz-box">
+              <svg id="q6-hypercube-svg" viewBox="0 0 420 270" width="100%" aria-label="6 boyutlu hiperküp izdüşümü"></svg>
+            </div>
+            <p class="muted" style="font-size:0.82rem; margin-top: var(--space-xs);">Camgöbeği: çekilen köşe h ve komşuları. Turuncu: değişen çizgilerin tek tek çevrildiği yol ve hedef h'.</p>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div><span class="label-mono">Aşağıdan Yukarıya (b₀ → b₅)</span><h3 style="margin-top:2px;">Canlı Heksagram</h3></div>
+            <span id="collapse-state-badge" class="badge"></span>
+          </div>
+          <div id="hex-builder-stack" class="hex-stack"></div>
+          <div class="inset-card" style="margin-top: var(--space-md);">
+            <div class="label-mono" style="margin-bottom: var(--space-xs);">Kodlama ve olasılıklar (üç para)</div>
+            <div style="display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-xs); font-size:0.82rem; color: var(--on-surface-variant);">
+              <span><strong class="mono-val neon-amber">6</strong> = Eski Yin, 0→1 · <span class="mono-val">1/8</span></span>
+              <span><strong class="mono-val">7</strong> = Genç Yang, 1 · <span class="mono-val">3/8</span></span>
+              <span><strong class="mono-val">8</strong> = Genç Yin, 0 · <span class="mono-val">3/8</span></span>
+              <span><strong class="mono-val neon-amber">9</strong> = Eski Yang, 1→0 · <span class="mono-val">1/8</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AD 2 -->
+    <div class="ad-slot" data-ad-slot="" data-slot-name="middle"></div>
+
+    <section id="step-3" aria-labelledby="step3-heading">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="badge is-purple">Adım 03 // Üç Katmanlı Çözümleme</span>
+          <h2 id="step3-heading">3 Katmanlı Rapor</h2>
+        </div>
+        <div class="hero-actions">
+          <button type="button" id="btn-share" class="btn btn-ghost" onclick="copyShareLink()" disabled>Bağlantıyı Kopyala</button>
+          <button type="button" id="btn-export-report" class="btn btn-ghost" onclick="exportReport()" disabled>Raporu İndir (.txt)</button>
+        </div>
+      </div>
+      <div id="share-status" class="status-msg" role="status" aria-live="polite"></div>
+
+      <div id="report-pending-banner" class="glass-panel report-pending">
+        <div>
+          <span class="label-mono neon-amber">Henüz 6 atış tamamlanmadı</span>
+          <p class="muted" style="margin-top: var(--space-xs);">Altı atış bittiğinde rapor burada açılır. İsterseniz örnek senaryoyu yükleyebilirsiniz.</p>
+        </div>
+        <button type="button" class="btn btn-amber" onclick="loadReferencePreset()">Örnek Raporu Aç</button>
+      </div>
+
+      <div id="report-layers" class="layer-section" hidden>
+        <article class="glass-panel">
+          <div class="layer-header">
+            <div><span class="kicker">Katman 1 // Heksagramlar</span><h3>Birincil Durum, Değişen Çizgiler (XOR) ve Hedef</h3></div>
+            <button type="button" class="help-trigger" onclick="toggleTooltip('tip-layer1')">? Nasıl okunur</button>
+          </div>
+          <div id="tip-layer1" class="tooltip-drawer" hidden><strong>Birincil heksagram</strong> sorunun “şu anki fotoğrafı” olarak okunur. <strong>Değişen çizgiler</strong> (6 ve 9) tersine döner; matematikte bu, h vektörüne bir u vektörünün XOR’lanmasıdır. Sonuç <strong>hedef heksagram</strong>dır: h' = h ⊕ u. Değişen çizgi yoksa u = 000000 ve h' = h olur.</div>
+          <div class="metric-strip">
+            <div class="metric-tile"><div class="label-mono">Birincil vektör h</div><div id="l1-vector" class="val mono-val neon-cyan">—</div></div>
+            <div class="metric-tile"><div class="label-mono">Değişim vektörü u</div><div id="l1-xor" class="val mono-val neon-amber">—</div></div>
+            <div class="metric-tile"><div class="label-mono">d_H(h, h')</div><div id="l1-hamming" class="val mono-val neon-purple">—</div></div>
+            <div class="metric-tile"><div class="label-mono">Hedef h' = h ⊕ u</div><div id="l1-target-vec" class="val mono-val">—</div></div>
+          </div>
+          <div class="split-grid-even">
+            <div class="inset-card">
+              <div class="hex-card-header">
+                <div><span class="badge">Birincil</span><h3 id="l1-primary-title" style="margin-top: var(--space-xs);">—</h3><div id="l1-primary-trigrams" class="label-mono no-caps" style="margin-top:4px;"></div></div>
+                <svg id="l1-primary-svg" class="hex-mini-svg" viewBox="0 0 80 96" aria-hidden="true"></svg>
+              </div>
+              <p id="l1-primary-desc" class="muted" style="font-size:0.93rem;"></p>
+              <p style="margin-top: var(--space-xs); font-size:0.85rem;"><a id="l1-primary-link" href="hexagrams.html">Heksagram sayfasında gör →</a></p>
+              <div id="l1-moving-breakdown" style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 1px solid var(--outline-variant);"></div>
+            </div>
+            <div class="inset-card">
+              <div class="hex-card-header">
+                <div><span class="badge is-amber">Hedef</span><h3 id="l1-target-title" style="margin-top: var(--space-xs);">—</h3><div id="l1-target-trigrams" class="label-mono no-caps" style="margin-top:4px;"></div></div>
+                <svg id="l1-target-svg" class="hex-mini-svg" viewBox="0 0 80 96" aria-hidden="true"></svg>
+              </div>
+              <p id="l1-target-desc" class="muted" style="font-size:0.93rem;"></p>
+              <p style="margin-top: var(--space-xs); font-size:0.85rem;"><a id="l1-target-link" href="hexagrams.html">Heksagram sayfasında gör →</a></p>
+              <div class="inset-card" style="margin-top: var(--space-md); background: var(--surface-container);">
+                <span class="label-mono neon-cyan">Sorunuzla birlikte</span>
+                <p id="l1-intent-text" style="font-size:0.88rem; margin-top:4px; color: var(--on-surface-variant);"></p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-panel is-purple">
+          <div class="layer-header">
+            <div><span class="kicker neon-purple">Katman 2 // Simetri, Kalıcı Homoloji, İç–Dış Uyum</span><h3>K₄ Simetrileri, Kalıcılık Barkodu ve Trigram Uyumu</h3></div>
+            <button type="button" class="help-trigger" onclick="toggleTooltip('tip-layer2')">? Bu ölçümler ne</button>
+          </div>
+          <div id="tip-layer2" class="tooltip-drawer" hidden><strong>K₄ simetrileri:</strong> heksagramı baş aşağı çevirmek (<code>rev</code>), tüm çizgileri tersine almak (<code>comp</code>) ve ikisi birden. Bu dört işlem Klein 4-grubunu oluşturur; King Wen sıralamasındaki ardışık çiftler tam olarak bu kuralla eşleşir. <strong>Kalıcı homoloji:</strong> küçük bir nokta bulutu (h, ara durumlar, h' ve ikizleri) Hamming metriğiyle alınır; ε büyüdükçe noktalar birleşir (H₀) ve halkalar oluşup dolar (H₁). <strong>İç–dış uyum:</strong> alt trigram (iç) ile üst trigram (dış) arasında kaç çizginin farklı olduğu, 0–3.</div>
+          <div class="tri-grid">
+            <div class="inset-card">
+              <span class="label-mono neon-cyan">K₄ Klein 4-Grubu</span>
+              <h4 style="margin-top:4px; margin-bottom: var(--space-sm);">İkizler ve King Wen Çifti</h4>
+              <div id="l2-orbit-badge" class="badge" style="margin-bottom: var(--space-sm);">—</div>
+              <div style="display:grid; gap: var(--space-sm);">
+                <div class="metric-tile"><div class="label-mono">rev(h) — baş aşağı</div><div id="l2-rev-val" class="mono-val neon-amber" style="font-weight:700; margin-top:2px;"></div><div id="l2-rev-bits" class="label-mono no-caps" style="margin-top:2px;"></div></div>
+                <div class="metric-tile"><div class="label-mono">comp(h) — tam zıt</div><div id="l2-comp-val" class="mono-val neon-purple" style="font-weight:700; margin-top:2px;"></div><div id="l2-comp-bits" class="label-mono no-caps" style="margin-top:2px;"></div></div>
+                <div class="metric-tile"><div class="label-mono">comp(rev(h))</div><div id="l2-comprev-val" class="mono-val" style="font-weight:700; margin-top:2px;"></div><div id="l2-comprev-bits" class="label-mono no-caps" style="margin-top:2px;"></div></div>
+              </div>
+              <p id="l2-reverse-priority-note" class="muted" style="font-size:0.84rem; margin-top: var(--space-sm);"></p>
+            </div>
+            <div class="inset-card">
+              <span class="label-mono neon-amber">Vietoris-Rips Kalıcı Homoloji</span>
+              <h4 style="margin-top:4px;">Ölçek ε ve Betti Sayıları</h4>
+              <div class="slider-wrap">
+                <label class="label-mono" for="eps-slider">Filtrasyon yarıçapı ε: <strong id="eps-readout" class="neon-cyan">1.0</strong></label>
+                <div class="slider-row"><input type="range" id="eps-slider" min="0" max="6" step="0.5" value="1" oninput="updateEpsilon(this.value)"></div>
+              </div>
+              <div class="metric-strip" style="margin-top:0;">
+                <div class="metric-tile"><div class="label-mono">β₀ (bileşen)</div><div id="l2-h0-val" class="val mono-val neon-cyan">—</div></div>
+                <div class="metric-tile"><div class="label-mono">β₁ (döngü)</div><div id="l2-h1-tda-val" class="val mono-val neon-amber">—</div></div>
+              </div>
+              <div class="viz-container"><svg id="barcode-svg" viewBox="0 0 320 145" width="100%" aria-label="Kalıcılık barkodu"></svg></div>
+              <p id="l2-tda-note" class="muted" style="font-size:0.84rem; margin-top: var(--space-sm);"></p>
+              <p class="label-mono no-caps" style="margin-top: var(--space-xs);">Nokta bulutu: <span id="l2-cloud"></span></p>
+            </div>
+            <div class="inset-card">
+              <span class="label-mono neon-purple">İç–Dış Uyum</span>
+              <h4 style="margin-top:4px; margin-bottom: var(--space-sm);">Alt ve Üst Trigram Arası Fark</h4>
+              <div class="viz-container" style="display:grid; place-items:center;"><svg id="sheaf-gauge-svg" viewBox="0 0 280 155" width="100%" aria-label="İç–Dış Uyum"></svg></div>
+              <div id="l2-sheaf-mismatch-badge" class="badge is-amber" style="margin-top: var(--space-sm);">—</div>
+              <p id="l2-sheaf-desc" class="muted" style="font-size:0.86rem; margin-top: var(--space-xs);"></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-panel is-amber">
+          <div class="layer-header">
+            <div><span class="kicker neon-amber">Katman 3 // Q₆ Üzerinde Kapalı Yol</span><h3>Dört Adımlı Döngü: Dene, Genişlet, Geri Al, Dön</h3></div>
+            <button type="button" class="help-trigger" onclick="toggleTooltip('tip-layer3')">? Bu döngü ne</button>
+          </div>
+          <div id="tip-layer3" class="tooltip-drawer" hidden>Hiperküpte iki farklı çizgiyi (bᵢ ve bⱼ) sırayla değiştirip sonra geri almak, sizi başladığınız köşeye döndüren 4 adımlı bir kare çizer. Değişen çizgileriniz varsa döngü onlardan seçilir. Kutulara tıklayarak her durağı okuyabilirsiniz.</div>
+          <div class="split-grid">
+            <div class="cycle-container"><svg id="attractor-cycle-svg" viewBox="0 0 420 300" width="100%" aria-label="Dört Adımlı Döngü: Dene, Genişlet, Geri Al, Dön"></svg></div>
+            <div class="inset-card">
+              <span class="label-mono neon-amber">Seçili Durak</span>
+              <h3 id="l3-node-title" style="margin-top: var(--space-xs);">—</h3>
+              <div id="l3-node-meta" class="label-mono no-caps" style="margin-top:4px;"></div>
+              <p id="l3-node-desc" class="muted" style="margin-top: var(--space-sm); font-size:0.93rem;"></p>
+              <div class="inset-card" style="background: var(--surface-container); margin-top: var(--space-md);">
+                <span class="label-mono neon-purple">Döngü Özeti</span>
+                <p id="l3-spiral-summary" class="muted" style="font-size:0.88rem; margin-top:4px;"></p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="ai-panel" class="glass-panel ai-panel">
+          <div class="layer-header">
+            <div><span class="kicker neon-cyan">Katman 4 // Sade Dille</span><h3>Bu okumayı herhangi bir yapay zekâya gündelik dille anlattırın</h3></div>
+            <span class="badge is-purple">Ücretsiz · her yapay zekâ</span>
+          </div>
+          <p class="muted" style="margin-top: var(--space-sm);">Sorunuzu ve yukarıdaki tüm sonuçları içeren hazır bir istem (prompt) yazdık. Bunu istediğiniz bir yapay zekâ asistanına yapıştırın; size okumayı sade bir dille açıklasın: kısa bir özet, okumanın ne önerdiği, üzerine düşünülecek sorular ve atılabilecek küçük bir adım.</p>
+          <ol class="ai-steps">
+            <li><span class="howto-num">1</span><span>“İstemi kopyala” düğmesine basın</span></li>
+            <li><span class="howto-num">2</span><span>Herhangi bir yapay zekâ asistanını açın</span></li>
+            <li><span class="howto-num">3</span><span>Yapıştırın (Ctrl+V) ve gönderin</span></li>
+          </ol>
+          <div class="hero-actions" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-cta" onclick="copyPrompt()">📋 İstemi kopyala</button>
+          </div>
+          <div id="ai-status" class="status-msg" role="status" aria-live="polite"></div>
+          <div class="ai-open">
+            <span class="label-mono">Bir yapay zekâ asistanı açın (istem otomatik kopyalanır):</span>
+            <div class="ai-links">
+              <a class="btn btn-ghost" href="https://chatgpt.com/" target="_blank" rel="noopener" onclick="copyPrompt()">ChatGPT ↗</a>
+              <a class="btn btn-ghost" href="https://claude.ai/new" target="_blank" rel="noopener" onclick="copyPrompt()">Claude ↗</a>
+              <a class="btn btn-ghost" href="https://copilot.microsoft.com/" target="_blank" rel="noopener" onclick="copyPrompt()">Copilot ↗</a>
+              <a class="btn btn-ghost" href="https://chat.deepseek.com/" target="_blank" rel="noopener" onclick="copyPrompt()">DeepSeek ↗</a>
+              <a class="btn btn-ghost" href="https://gemini.google.com/" target="_blank" rel="noopener" onclick="copyPrompt()">Gemini ↗</a>
+            </div>
+            <p class="muted ai-small">Bu bağlantılar yalnızca hizmetleri yeni sekmede açar; başka herhangi bir yapay zekâ sohbeti de olur. Bazı hizmetler giriş yapmanızı isteyebilir.</p>
+          </div>
+          <details class="ai-prompt-details">
+            <summary>İstemi göster</summary>
+            <textarea id="ai-prompt" class="ai-prompt" rows="14" readonly></textarea>
+          </details>
+          <p class="disclaimer ai-small" style="margin-top: var(--space-md);"><strong>Gizlilik:</strong> Bu site hiçbir yere bir şey göndermez. İstem sorunuzu içerir; onu bir yapay zekâ hizmetine yapıştırdığınızda o hizmetin kendi gizlilik politikası geçerli olur. İsim ve hassas kişisel bilgi yazmaktan kaçının.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- AD 3 -->
+    <div class="ad-slot" data-ad-slot="" data-slot-name="bottom"></div>
+
+    <section id="guide-section" aria-labelledby="guide-heading">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="badge">Okuma Kılavuzu</span>
+          <h2 id="guide-heading">Sonuçları Yorumlama Rehberi</h2>
+        </div>
+      </div>
+      <div class="guide-grid">
+        <details class="guide-card" open><summary>1. Birincil, hedef ve değişen çizgiler</summary><div class="guide-body"><p><strong>Birincil heksagram (h):</strong> alttaki 3 çizgi (alt trigram) iç tutumu, üstteki 3 çizgi (üst trigram) dış koşulları temsil eder.</p><p><strong>Değişen çizgiler (6 ve 9):</strong> uç noktaya ulaşıp tersine dönen çizgiler. Matematikte h’ye uygulanan XOR vektörü u.</p><p><strong>Hedef heksagram (h' = h ⊕ u):</strong> değişimin götürdüğü durum.</p></div></details>
+        <details class="guide-card" open><summary>2. Hamming mesafesi ve kalıcı homoloji</summary><div class="guide-body"><p><strong>d_H:</strong> iki heksagram arasında farklı olan çizgi sayısı. 1 = tek adımlık geçiş, 6 = tam zıt.</p><p><strong>Barkod:</strong> her çubuk bir topolojik özelliğin hangi ε’da doğup hangi ε’da öldüğünü gösterir. Uzun H₀ çubuğu, uzak duran bir noktanın geç katıldığını; H₁ çubuğu ise noktaların bir süre halka oluşturduğunu söyler.</p></div></details>
+        <details class="guide-card" open><summary>3. Dört adımlı döngü</summary><div class="guide-body"><p>İki tutumu ayrı ayrı deneyip geri almak, hangisinin neyi değiştirdiğini görmenin yoludur. Q₆’daki her kare yüz böyle bir “dene–geri al” döngüsüdür.</p><p>Örneğin #32 Heng için ilk iki değişen çizgi b₁ ve b₃’tür: #32 → #62 Xiao Guo → #15 Qian → #46 Sheng → #32.</p></div></details>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>I Ching 6-bit ikili uzayı · Q₆ hiperküp · K₄ simetrileri · Vietoris-Rips kalıcı homoloji. Eğlence ve eğitim amaçlıdır. <a href="index.html">Simülatör</a> · <a href="about.html">Yöntem & Hakkında</a> · <a href="privacy.html">Gizlilik</a></span>
+      <span class="label-mono">HOLO-TDA v3.0</span>
+    </footer>
+  </div>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/i18n/tr.js"></script>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/ads.js"></script>
+</body>
+</html>

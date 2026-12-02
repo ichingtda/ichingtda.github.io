@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les 64 hexagrammes du Yi King : significations, trigrammes et codes binaires | Holo-TDA</title>
+  <meta name="description" content="Les 64 hexagrammes du Yi King dans l’ordre du roi Wen, avec significations courtes, trigrammes inférieur et supérieur, codes binaires à 6 bits, hexagrammes jumeaux et opposés.">
+  <link rel="canonical" href="https://ichingtda.github.io/fr/hexagrams.html">
+  <link rel="alternate" hreflang="en" href="https://ichingtda.github.io/hexagrams.html">
+  <link rel="alternate" hreflang="tr" href="https://ichingtda.github.io/tr/hexagrams.html">
+  <link rel="alternate" hreflang="es" href="https://ichingtda.github.io/es/hexagrams.html">
+  <link rel="alternate" hreflang="de" href="https://ichingtda.github.io/de/hexagrams.html">
+  <link rel="alternate" hreflang="fr" href="https://ichingtda.github.io/fr/hexagrams.html">
+  <link rel="alternate" hreflang="x-default" href="https://ichingtda.github.io/hexagrams.html">
+  <meta property="og:url" content="https://ichingtda.github.io/fr/hexagrams.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="theme-color" content="#0B0F19">
+  <meta name="google-adsense-account" content="ca-pub-5756197105285606">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="page-grid">
+    <nav class="site-nav" aria-label="Site">
+      <a class="brand" href="index.html">HOLO-TDA</a>
+      <a href="hexagrams.html" aria-current="page">64 hexagrammes</a>
+      <a href="about.html">Méthode & À propos</a>
+      <a href="privacy.html">Confidentialité</a>
+      <label class="lang-picker"><span aria-hidden="true">🌐</span><span class="sr-only">Langue</span>
+        <select aria-label="Langue" onchange="try{localStorage.setItem('holo-lang',this.options[this.selectedIndex].getAttribute('data-lang'))}catch(e){};location.href=(this.value||'./')+location.hash"><option value="../hexagrams.html" data-lang="en">English</option><option value="../tr/hexagrams.html" data-lang="tr">Türkçe</option><option value="../es/hexagrams.html" data-lang="es">Español</option><option value="../de/hexagrams.html" data-lang="de">Deutsch</option><option value="../fr/hexagrams.html" data-lang="fr" selected>Français</option></select>
+      </label>
+    </nav>
+    <header class="hero-header">
+      <span class="kicker">SÉQUENCE DU ROI WEN · 64 HEXAGRAMMES</span>
+      <h1>Les 64 hexagrammes</h1>
+      <p class="muted">Chaque hexagramme compte 6 traits, lus du bas vers le haut comme b₀…b₅ (1 = trait plein/yang, 0 = trait brisé/yin). Les trois traits du bas forment le <em>trigramme inférieur</em>, les trois du haut le <em>trigramme supérieur</em>. Les lectures courtes sont des pistes de réflexion inspirées de textes traditionnels.</p>
+    </header>
+    <div class="ad-slot" data-ad-slot="" data-slot-name="top"></div>
+    <section aria-labelledby="tri-h">
+      <h2 id="tri-h" style="margin-bottom: var(--space-md);">Les 8 trigrammes</h2>
+      <div class="table-wrap"><table class="prob"><thead><tr><th>Trigramme</th><th>Bits (depuis le bas)</th><th>Image</th><th>Qualité</th></tr></thead><tbody><tr><td>☳ Zhen</td><td class="mono-val">100</td><td>Tonnerre / L’Éveilleur</td><td>Bois / Initiative</td></tr><tr><td>☲ Li</td><td class="mono-val">101</td><td>Feu / Clarté</td><td>Feu / Visibilité</td></tr><tr><td>☱ Dui</td><td class="mono-val">110</td><td>Lac / Joie &amp; expression</td><td>Métal / Communication</td></tr><tr><td>☰ Qian</td><td class="mono-val">111</td><td>Ciel / Le Créateur</td><td>Métal / Volonté</td></tr><tr><td>☷ Kun</td><td class="mono-val">000</td><td>Terre / Le Réceptif</td><td>Terre / Accueil</td></tr><tr><td>☵ Kan</td><td class="mono-val">010</td><td>Eau / L’Insondable</td><td>Eau / Épreuve</td></tr><tr><td>☶ Gen</td><td class="mono-val">001</td><td>Montagne / Immobilité</td><td>Terre / Limite</td></tr><tr><td>☴ Xun</td><td class="mono-val">011</td><td>Vent / Pénétration douce</td><td>Bois / Souplesse</td></tr></tbody></table></div>
+    </section>
+    <section aria-labelledby="hex-h">
+      <h2 id="hex-h" style="margin-bottom: var(--space-md);">Hexagrammes</h2>
+      <div class="hexlist">
+      <article class="inset-card" id="h1">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#1</span>
+            <h3 style="margin-top:4px;">Qian — Force créatrice</h3>
+            <div class="label-mono no-caps">111111 · Inférieur: ☰ Qian · Supérieur: ☰ Qian</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Potentiel créateur pur et volonté forte. Un commencement résolu où la vision s’éclaircit avant l’action.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h2">#2 Kun</a> · Opposé complet: <a href="#h2">#2 Kun</a></p>
+      </article>
+      <article class="inset-card" id="h2">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#2</span>
+            <h3 style="margin-top:4px;">Kun — Terre réceptive</h3>
+            <div class="label-mono no-caps">000000 · Inférieur: ☷ Kun · Supérieur: ☷ Kun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Patience accueillante, harmonie et sol nourricier. Rassembler ses forces en laissant mûrir la situation plutôt qu’en la forçant.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h1">#1 Qian</a> · Opposé complet: <a href="#h1">#1 Qian</a></p>
+      </article>
+      <article class="inset-card" id="h3">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#3</span>
+            <h3 style="margin-top:4px;">Zhun — La difficulté initiale</h3>
+            <div class="label-mono no-caps">100010 · Inférieur: ☳ Zhen · Supérieur: ☵ Kan</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Le chaos des débuts quand naît un nouvel ordre. Tissez des liens de soutien avant de prendre racine.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h4">#4 Meng</a> · Opposé complet: <a href="#h50">#50 Ding</a></p>
+      </article>
+      <article class="inset-card" id="h4">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#4</span>
+            <h3 style="margin-top:4px;">Meng — La folie juvénile</h3>
+            <div class="label-mono no-caps">010001 · Inférieur: ☵ Kan · Supérieur: ☶ Gen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Un seuil d’apprentissage et de recherche de direction. Le moment de transformer l’incertitude en savoir structuré avec une discipline patiente.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h3">#3 Zhun</a> · Opposé complet: <a href="#h49">#49 Ge</a></p>
+      </article>
+      <article class="inset-card" id="h5">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#5</span>
+            <h3 style="margin-top:4px;">Xu — L’attente</h3>
+            <div class="label-mono no-caps">111010 · Inférieur: ☰ Qian · Supérieur: ☵ Kan</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Faire confiance à la maturation du bon moment. Nourrir la préparation intérieure au lieu de se précipiter.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h6">#6 Song</a> · Opposé complet: <a href="#h35">#35 Jin</a></p>
+      </article>
+      <article class="inset-card" id="h6">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#6</span>
+            <h3 style="margin-top:4px;">Song — Le conflit</h3>
+            <div class="label-mono no-caps">010111 · Inférieur: ☵ Kan · Supérieur: ☰ Qian</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Friction entre profondeur intérieure et dureté extérieure. Renoncer à avoir raison et chercher un terrain d’entente.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h5">#5 Xu</a> · Opposé complet: <a href="#h36">#36 Ming Yi</a></p>
+      </article>
+      <article class="inset-card" id="h7">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#7</span>
+            <h3 style="margin-top:4px;">Shi — L’armée / Discipline</h3>
+            <div class="label-mono no-caps">010000 · Inférieur: ☵ Kan · Supérieur: ☷ Kun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Rassembler l’énergie dispersée autour d’un centre éthique et stratégique. Gérer le chaos par l’ordre intérieur et un leadership responsable.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h8">#8 Bi</a> · Opposé complet: <a href="#h13">#13 Tong Ren</a></p>
+      </article>
+      <article class="inset-card" id="h8">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#8</span>
+            <h3 style="margin-top:4px;">Bi — La solidarité</h3>
+            <div class="label-mono no-caps">000010 · Inférieur: ☷ Kun · Supérieur: ☵ Kan</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Créer des liens volontaires autour d’une valeur centrale. Garder ouverts les canaux de confiance pour renforcer le réseau.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h7">#7 Shi</a> · Opposé complet: <a href="#h14">#14 Da You</a></p>
+      </article>
+      <article class="inset-card" id="h9">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#9</span>
+            <h3 style="margin-top:4px;">Xiao Chu — Le petit apprivoisement</h3>
+            <div class="label-mono no-caps">111011 · Inférieur: ☰ Qian · Supérieur: ☴ Xun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Accumuler des ressources par de petits pas soigneux avant un grand saut ; une influence douce mais persévérante.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h10">#10 Lü</a> · Opposé complet: <a href="#h16">#16 Yu</a></p>
+      </article>
+      <article class="inset-card" id="h10">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#10</span>
+            <h3 style="margin-top:4px;">Lü — La marche / Pas prudents</h3>
+            <div class="label-mono no-caps">110111 · Inférieur: ☱ Dui · Supérieur: ☰ Qian</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Avancer de façon consciente et mesurée au bord d’un champ puissant. Traverser le risque avec courtoisie et des limites claires.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h9">#9 Xiao Chu</a> · Opposé complet: <a href="#h15">#15 Qian</a></p>
+      </article>
+      <article class="inset-card" id="h11">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#11</span>
+            <h3 style="margin-top:4px;">Tai — La paix / Fluidité</h3>
+            <div class="label-mono no-caps">111000 · Inférieur: ☰ Qian · Supérieur: ☷ Kun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Le Ciel et la Terre se rencontrent en harmonie. Une période féconde où l’intention intérieure et les conditions extérieures se nourrissent.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h12">#12 Pi</a> · Opposé complet: <a href="#h12">#12 Pi</a></p>
+      </article>
+      <article class="inset-card" id="h12">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#12</span>
+            <h3 style="margin-top:4px;">Pi — La stagnation</h3>
+            <div class="label-mono no-caps">000111 · Inférieur: ☷ Kun · Supérieur: ☰ Qian</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Rupture de communication entre couches supérieure et inférieure. Préserver ses principes intérieurs et patienter avant de s’ouvrir.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h11">#11 Tai</a> · Opposé complet: <a href="#h11">#11 Tai</a></p>
+      </article>
+      <article class="inset-card" id="h13">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#13</span>
+            <h3 style="margin-top:4px;">Tong Ren — La communauté</h3>
+            <div class="label-mono no-caps">101111 · Inférieur: ☲ Li · Supérieur: ☰ Qian</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Se réunir le cœur ouvert autour d’un idéal commun. Une coopération qui dépasse les clans étroits.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h14">#14 Da You</a> · Opposé complet: <a href="#h7">#7 Shi</a></p>
+      </article>
+      <article class="inset-card" id="h14">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#14</span>
+            <h3 style="margin-top:4px;">Da You — Le grand avoir</h3>
+            <div class="label-mono no-caps">111101 · Inférieur: ☰ Qian · Supérieur: ☲ Li</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Vision claire alliée à une forte puissance créatrice. Gérer ses ressources avec générosité et responsabilité.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h13">#13 Tong Ren</a> · Opposé complet: <a href="#h8">#8 Bi</a></p>
+      </article>
+      <article class="inset-card" id="h15">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#15</span>
+            <h3 style="margin-top:4px;">Qian — L’humilité</h3>
+            <div class="label-mono no-caps">001000 · Inférieur: ☶ Gen · Supérieur: ☷ Kun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Rester solide comme une montagne intérieure tout en restant modeste au dehors. Un équilibre naturel qui rabote les excès.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h16">#16 Yu</a> · Opposé complet: <a href="#h10">#10 Lü</a></p>
+      </article>
+      <article class="inset-card" id="h16">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#16</span>
+            <h3 style="margin-top:4px;">Yu — L’enthousiasme / Rythme</h3>
+            <div class="label-mono no-caps">000100 · Inférieur: ☷ Kun · Supérieur: ☳ Zhen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Avancer ensemble avec un rythme et une inspiration partagés. Se préparer à ancrer l’enthousiasme dans une structure durable.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h15">#15 Qian</a> · Opposé complet: <a href="#h9">#9 Xiao Chu</a></p>
+      </article>
+      <div class="ad-slot" data-ad-slot="" data-slot-name="list" style="grid-column: 1 / -1;"></div>
+      <article class="inset-card" id="h17">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#17</span>
+            <h3 style="margin-top:4px;">Sui — La suite / S’adapter</h3>
+            <div class="label-mono no-caps">100110 · Inférieur: ☳ Zhen · Supérieur: ☱ Dui</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Accompagner le flux du temps avec souplesse. Suivre le rythme naturel plutôt qu’une résistance rigide.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h18">#18 Gu</a> · Opposé complet: <a href="#h18">#18 Gu</a></p>
+      </article>
+      <article class="inset-card" id="h18">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#18</span>
+            <h3 style="margin-top:4px;">Gu — Réparer ce qui est gâté</h3>
+            <div class="label-mono no-caps">011001 · Inférieur: ☴ Xun · Supérieur: ☶ Gen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Éliminer à la racine les blocages accumulés et rendre au système sa santé.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h17">#17 Sui</a> · Opposé complet: <a href="#h17">#17 Sui</a></p>
+      </article>
+      <article class="inset-card" id="h19">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#19</span>
+            <h3 style="margin-top:4px;">Lin — L’approche</h3>
+            <div class="label-mono no-caps">110000 · Inférieur: ☱ Dui · Supérieur: ☷ Kun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Croissance et élargissement de la sphère d’influence. Rester attentif aux possibles déclins cycliques en avançant.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h20">#20 Guan</a> · Opposé complet: <a href="#h33">#33 Dun</a></p>
+      </article>
+      <article class="inset-card" id="h20">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#20</span>
+            <h3 style="margin-top:4px;">Guan — La contemplation</h3>
+            <div class="label-mono no-caps">000011 · Inférieur: ☷ Kun · Supérieur: ☴ Xun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Prendre du recul pour observer la vue d’ensemble d’en haut. Saisir le sens en profondeur.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h19">#19 Lin</a> · Opposé complet: <a href="#h34">#34 Da Zhuang</a></p>
+      </article>
+      <article class="inset-card" id="h21">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#21</span>
+            <h3 style="margin-top:4px;">Shi He — Mordre au travers</h3>
+            <div class="label-mono no-caps">100101 · Inférieur: ☳ Zhen · Supérieur: ☲ Li</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Résoudre un obstacle concret par une intervention résolue et juste ; apporter de la clarté.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h22">#22 Bi</a> · Opposé complet: <a href="#h48">#48 Jing</a></p>
+      </article>
+      <article class="inset-card" id="h22">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#22</span>
+            <h3 style="margin-top:4px;">Bi — La grâce / Forme</h3>
+            <div class="label-mono no-caps">101001 · Inférieur: ☲ Li · Supérieur: ☶ Gen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">L’essence brille à travers la forme et la beauté. S’exprimer sans que la forme éclipse le fond.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h21">#21 Shi He</a> · Opposé complet: <a href="#h47">#47 Kun</a></p>
+      </article>
+      <article class="inset-card" id="h23">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#23</span>
+            <h3 style="margin-top:4px;">Bo — L’éclatement</h3>
+            <div class="label-mono no-caps">000001 · Inférieur: ☷ Kun · Supérieur: ☶ Gen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Une vieille structure se détache. Plutôt que de résister, protéger le noyau et attendre le renouveau.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h24">#24 Fu</a> · Opposé complet: <a href="#h43">#43 Guai</a></p>
+      </article>
+      <article class="inset-card" id="h24">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#24</span>
+            <h3 style="margin-top:4px;">Fu — Le retour</h3>
+            <div class="label-mono no-caps">100000 · Inférieur: ☳ Zhen · Supérieur: ☷ Kun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">La première étincelle de lumière revient après un cycle sombre. Protéger avec soin ce petit commencement neuf.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h23">#23 Bo</a> · Opposé complet: <a href="#h44">#44 Gou</a></p>
+      </article>
+      <article class="inset-card" id="h25">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#25</span>
+            <h3 style="margin-top:4px;">Wu Wang — L’innocence</h3>
+            <div class="label-mono no-caps">100111 · Inférieur: ☳ Zhen · Supérieur: ☰ Qian</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Agir avec une intention pure, libre de calcul et de manipulation. Faire confiance à l’ordre naturel.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h26">#26 Da Chu</a> · Opposé complet: <a href="#h46">#46 Sheng</a></p>
+      </article>
+      <article class="inset-card" id="h26">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#26</span>
+            <h3 style="margin-top:4px;">Da Chu — Le grand apprivoisement</h3>
+            <div class="label-mono no-caps">111001 · Inférieur: ☰ Qian · Supérieur: ☶ Gen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Contenir une grande énergie par la discipline et la laisser mûrir. Stocker sa force avant une percée.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h25">#25 Wu Wang</a> · Opposé complet: <a href="#h45">#45 Cui</a></p>
+      </article>
+      <article class="inset-card" id="h27">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#27</span>
+            <h3 style="margin-top:4px;">Yi — La nourriture</h3>
+            <div class="label-mono no-caps">100001 · Inférieur: ☳ Zhen · Supérieur: ☶ Gen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Faire attention à ce dont on nourrit l’esprit, le corps et les relations. Choisir des apports de qualité.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h28">#28 Da Guo</a> · Opposé complet: <a href="#h28">#28 Da Guo</a></p>
+      </article>
+      <article class="inset-card" id="h28">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#28</span>
+            <h3 style="margin-top:4px;">Da Guo — La prépondérance du grand</h3>
+            <div class="label-mono no-caps">011110 · Inférieur: ☴ Xun · Supérieur: ☱ Dui</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Un point critique où la poutre maîtresse ploie à la limite. Une réorganisation structurelle audacieuse et rapide s’impose.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h27">#27 Yi</a> · Opposé complet: <a href="#h27">#27 Yi</a></p>
+      </article>
+      <article class="inset-card" id="h29">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#29</span>
+            <h3 style="margin-top:4px;">Kan — L’insondable</h3>
+            <div class="label-mono no-caps">010010 · Inférieur: ☵ Kan · Supérieur: ☵ Kan</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Traverser des difficultés imbriquées en coulant comme l’eau et en gardant sa sincérité intérieure.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h30">#30 Li</a> · Opposé complet: <a href="#h30">#30 Li</a></p>
+      </article>
+      <article class="inset-card" id="h30">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#30</span>
+            <h3 style="margin-top:4px;">Li — Le feu / Ce qui s’attache</h3>
+            <div class="label-mono no-caps">101101 · Inférieur: ☲ Li · Supérieur: ☲ Li</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">S’attacher au bon terrain pour que la lumière dure. Conscience claire et inspiration durable.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h29">#29 Kan</a> · Opposé complet: <a href="#h29">#29 Kan</a></p>
+      </article>
+      <article class="inset-card" id="h31">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#31</span>
+            <h3 style="margin-top:4px;">Xian — L’influence / Attraction</h3>
+            <div class="label-mono no-caps">001110 · Inférieur: ☶ Gen · Supérieur: ☱ Dui</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Une résonance magnétique née d’un cœur ouvert et réceptif. Le jumeau retourné (rev) de #32 Heng ; une interaction vivante.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h32">#32 Heng</a> · Opposé complet: <a href="#h41">#41 Sun</a></p>
+      </article>
+      <article class="inset-card" id="h32">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#32</span>
+            <h3 style="margin-top:4px;">Heng — La durée / Constance</h3>
+            <div class="label-mono no-caps">011100 · Inférieur: ☴ Xun · Supérieur: ☳ Zhen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">La douce pénétration intérieure (Xun) rencontre le mouvement extérieur dynamique (Zhen) dans un rythme durable. Une phase pour bâtir un axe stable et une continuité patiente plutôt qu’une excitation passagère.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h31">#31 Xian</a> · Opposé complet: <a href="#h42">#42 Yi</a></p>
+      </article>
+      <article class="inset-card" id="h33">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#33</span>
+            <h3 style="margin-top:4px;">Dun — La retraite stratégique</h3>
+            <div class="label-mono no-caps">001111 · Inférieur: ☶ Gen · Supérieur: ☰ Qian</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Se retirer consciemment sous la pression sans épuiser son énergie, en préservant sa position.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h34">#34 Da Zhuang</a> · Opposé complet: <a href="#h19">#19 Lin</a></p>
+      </article>
+      <article class="inset-card" id="h34">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#34</span>
+            <h3 style="margin-top:4px;">Da Zhuang — La puissance du grand</h3>
+            <div class="label-mono no-caps">111100 · Inférieur: ☰ Qian · Supérieur: ☳ Zhen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Un fort dynamisme uni au bon axe moral. User de la puissance avec mesure plutôt que par la force brute.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h33">#33 Dun</a> · Opposé complet: <a href="#h20">#20 Guan</a></p>
+      </article>
+      <article class="inset-card" id="h35">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#35</span>
+            <h3 style="margin-top:4px;">Jin — Le progrès / Aube</h3>
+            <div class="label-mono no-caps">000101 · Inférieur: ☷ Kun · Supérieur: ☲ Li</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Une croissance ouverte, transparente et coopérative, comme le soleil qui s’élève au-dessus de l’horizon.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h36">#36 Ming Yi</a> · Opposé complet: <a href="#h5">#5 Xu</a></p>
+      </article>
+      <article class="inset-card" id="h36">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#36</span>
+            <h3 style="margin-top:4px;">Ming Yi — L’obscurcissement de la lumière</h3>
+            <div class="label-mono no-caps">101000 · Inférieur: ☲ Li · Supérieur: ☷ Kun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Protéger sa clarté intérieure en la cachant face à des conditions extérieures dures ; une endurance silencieuse.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h35">#35 Jin</a> · Opposé complet: <a href="#h6">#6 Song</a></p>
+      </article>
+      <article class="inset-card" id="h37">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#37</span>
+            <h3 style="margin-top:4px;">Jia Ren — La famille / Noyau intérieur</h3>
+            <div class="label-mono no-caps">101011 · Inférieur: ☲ Li · Supérieur: ☴ Xun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Renforcer le cercle proche et l’ordre intérieur. La cohérence du petit cercle s’étend au grand.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h38">#38 Kui</a> · Opposé complet: <a href="#h40">#40 Xie</a></p>
+      </article>
+      <article class="inset-card" id="h38">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#38</span>
+            <h3 style="margin-top:4px;">Kui — L’opposition</h3>
+            <div class="label-mono no-caps">110101 · Inférieur: ☱ Dui · Supérieur: ☲ Li</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Des points de vue différents qui se repoussent. Résoudre le grand conflit en trouvant un terrain commun à petits pas.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h37">#37 Jia Ren</a> · Opposé complet: <a href="#h39">#39 Jian</a></p>
+      </article>
+      <article class="inset-card" id="h39">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#39</span>
+            <h3 style="margin-top:4px;">Jian — L’obstacle</h3>
+            <div class="label-mono no-caps">001010 · Inférieur: ☶ Gen · Supérieur: ☵ Kan</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Un passage critique avec l’eau profonde (Kan) devant et la montagne immobile (Gen) derrière. Plutôt que de forcer, se tourner vers l’intérieur, réévaluer, changer de stratégie et chercher un sage conseil.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h40">#40 Xie</a> · Opposé complet: <a href="#h38">#38 Kui</a></p>
+      </article>
+      <article class="inset-card" id="h40">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#40</span>
+            <h3 style="margin-top:4px;">Xie — La libération</h3>
+            <div class="label-mono no-caps">010100 · Inférieur: ☵ Kan · Supérieur: ☳ Zhen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Le moment où la tension se relâche et où les nœuds se défont. Une fois l’obstacle dissous, se défaire des charges inutiles et simplifier.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h39">#39 Jian</a> · Opposé complet: <a href="#h37">#37 Jia Ren</a></p>
+      </article>
+      <div class="ad-slot" data-ad-slot="" data-slot-name="list" style="grid-column: 1 / -1;"></div>
+      <article class="inset-card" id="h41">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#41</span>
+            <h3 style="margin-top:4px;">Sun — La diminution</h3>
+            <div class="label-mono no-caps">110001 · Inférieur: ☱ Dui · Supérieur: ☶ Gen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Simplifier les excès pour renforcer l’essentiel. Un transfert conscient d’énergie de la couche inférieure vers la supérieure.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h42">#42 Yi</a> · Opposé complet: <a href="#h31">#31 Xian</a></p>
+      </article>
+      <article class="inset-card" id="h42">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#42</span>
+            <h3 style="margin-top:4px;">Yi — L’augmentation</h3>
+            <div class="label-mono no-caps">100011 · Inférieur: ☳ Zhen · Supérieur: ☴ Xun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Un soutien généreux qui descend d’en haut et un développement rapide. L’opposé complet (comp) de #32 Heng.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h41">#41 Sun</a> · Opposé complet: <a href="#h32">#32 Heng</a></p>
+      </article>
+      <article class="inset-card" id="h43">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#43</span>
+            <h3 style="margin-top:4px;">Guai — La percée</h3>
+            <div class="label-mono no-caps">111110 · Inférieur: ☰ Qian · Supérieur: ☱ Dui</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Mener la tension accumulée à son dénouement par une décision ouverte et honnête.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h44">#44 Gou</a> · Opposé complet: <a href="#h23">#23 Bo</a></p>
+      </article>
+      <article class="inset-card" id="h44">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#44</span>
+            <h3 style="margin-top:4px;">Gou — La rencontre</h3>
+            <div class="label-mono no-caps">011111 · Inférieur: ☴ Xun · Supérieur: ☰ Qian</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Une influence inattendue et forte frappe à la porte. Garder des limites claires et rester en équilibre.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h43">#43 Guai</a> · Opposé complet: <a href="#h24">#24 Fu</a></p>
+      </article>
+      <article class="inset-card" id="h45">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#45</span>
+            <h3 style="margin-top:4px;">Cui — Le rassemblement</h3>
+            <div class="label-mono no-caps">000110 · Inférieur: ☷ Kun · Supérieur: ☱ Dui</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Ressources et personnes se concentrent autour d’un centre commun. Se préparer à l’imprévu.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h46">#46 Sheng</a> · Opposé complet: <a href="#h26">#26 Da Chu</a></p>
+      </article>
+      <article class="inset-card" id="h46">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#46</span>
+            <h3 style="margin-top:4px;">Sheng — La poussée vers le haut</h3>
+            <div class="label-mono no-caps">011000 · Inférieur: ☴ Xun · Supérieur: ☷ Kun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Une croissance organique, régulière et sans entrave, comme une pousse qui monte pas à pas de la terre vers la lumière.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h45">#45 Cui</a> · Opposé complet: <a href="#h25">#25 Wu Wang</a></p>
+      </article>
+      <article class="inset-card" id="h47">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#47</span>
+            <h3 style="margin-top:4px;">Kun — L’épuisement / Accablement</h3>
+            <div class="label-mono no-caps">010110 · Inférieur: ☵ Kan · Supérieur: ☱ Dui</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Une épreuve lorsque les ressources extérieures se raréfient. Un temps où parle le caractère intérieur silencieux plutôt que les mots.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h48">#48 Jing</a> · Opposé complet: <a href="#h22">#22 Bi</a></p>
+      </article>
+      <article class="inset-card" id="h48">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#48</span>
+            <h3 style="margin-top:4px;">Jing — Le puits</h3>
+            <div class="label-mono no-caps">011010 · Inférieur: ☴ Xun · Supérieur: ☵ Kan</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Une source de nourriture profonde et immuable. Se rappeler d’atteindre la source sans briser le récipient.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h47">#47 Kun</a> · Opposé complet: <a href="#h21">#21 Shi He</a></p>
+      </article>
+      <article class="inset-card" id="h49">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#49</span>
+            <h3 style="margin-top:4px;">Ge — La révolution</h3>
+            <div class="label-mono no-caps">101110 · Inférieur: ☲ Li · Supérieur: ☱ Dui</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">La vieille coquille a fait son temps. Le moment venu, se renouveler de façon nette et irréversible.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h50">#50 Ding</a> · Opposé complet: <a href="#h4">#4 Meng</a></p>
+      </article>
+      <article class="inset-card" id="h50">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#50</span>
+            <h3 style="margin-top:4px;">Ding — Le chaudron</h3>
+            <div class="label-mono no-caps">011101 · Inférieur: ☴ Xun · Supérieur: ☲ Li</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">L’expérience brute cuite au feu jusqu’à devenir sagesse supérieure et valeur culturelle.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h49">#49 Ge</a> · Opposé complet: <a href="#h3">#3 Zhun</a></p>
+      </article>
+      <article class="inset-card" id="h51">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#51</span>
+            <h3 style="margin-top:4px;">Zhen — L’ébranlement / Éveil</h3>
+            <div class="label-mono no-caps">100100 · Inférieur: ☳ Zhen · Supérieur: ☳ Zhen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Garder son calme face à une secousse soudaine et s’éveiller à la conscience.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h52">#52 Gen</a> · Opposé complet: <a href="#h57">#57 Xun</a></p>
+      </article>
+      <article class="inset-card" id="h52">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#52</span>
+            <h3 style="margin-top:4px;">Gen — L’immobilisation</h3>
+            <div class="label-mono no-caps">001001 · Inférieur: ☶ Gen · Supérieur: ☶ Gen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Faire taire le bruit mental et s’ancrer pleinement dans le présent ; calme intérieur et sens des limites.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h51">#51 Zhen</a> · Opposé complet: <a href="#h58">#58 Dui</a></p>
+      </article>
+      <article class="inset-card" id="h53">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#53</span>
+            <h3 style="margin-top:4px;">Jian — Le progrès graduel</h3>
+            <div class="label-mono no-caps">001011 · Inférieur: ☶ Gen · Supérieur: ☴ Xun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Gagner une place durable en gravissant une à une les marches naturelles, sans hâte.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h54">#54 Gui Mei</a> · Opposé complet: <a href="#h54">#54 Gui Mei</a></p>
+      </article>
+      <article class="inset-card" id="h54">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#54</span>
+            <h3 style="margin-top:4px;">Gui Mei — L’épousée</h3>
+            <div class="label-mono no-caps">110100 · Inférieur: ☱ Dui · Supérieur: ☳ Zhen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Dans un ordre dicté par les circonstances, éviter les gestes précipités et garder le long terme en vue.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h53">#53 Jian</a> · Opposé complet: <a href="#h53">#53 Jian</a></p>
+      </article>
+      <article class="inset-card" id="h55">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#55</span>
+            <h3 style="margin-top:4px;">Feng — L’abondance / Apogée</h3>
+            <div class="label-mono no-caps">101100 · Inférieur: ☲ Li · Supérieur: ☳ Zhen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">L’apogée de la lumière et du mouvement. Saisir le moment avec clarté, en sachant que des ombres peuvent approcher au sommet.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h56">#56 Lü</a> · Opposé complet: <a href="#h59">#59 Huan</a></p>
+      </article>
+      <article class="inset-card" id="h56">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#56</span>
+            <h3 style="margin-top:4px;">Lü — Le voyageur</h3>
+            <div class="label-mono no-caps">001101 · Inférieur: ☶ Gen · Supérieur: ☲ Li</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Avancer avec souplesse, mesure et vigilance dans un environnement passager.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h55">#55 Feng</a> · Opposé complet: <a href="#h60">#60 Jie</a></p>
+      </article>
+      <article class="inset-card" id="h57">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#57</span>
+            <h3 style="margin-top:4px;">Xun — Le doux</h3>
+            <div class="label-mono no-caps">011011 · Inférieur: ☴ Xun · Supérieur: ☴ Xun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Pénétrer les couches les plus profondes comme le vent : sans forcer, mais avec constance.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h58">#58 Dui</a> · Opposé complet: <a href="#h51">#51 Zhen</a></p>
+      </article>
+      <article class="inset-card" id="h58">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#58</span>
+            <h3 style="margin-top:4px;">Dui — Le serein / Joie</h3>
+            <div class="label-mono no-caps">110110 · Inférieur: ☱ Dui · Supérieur: ☱ Dui</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Dialogue sincère et inspiration mutuelle, comme deux lacs qui se nourrissent l’un l’autre.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h57">#57 Xun</a> · Opposé complet: <a href="#h52">#52 Gen</a></p>
+      </article>
+      <article class="inset-card" id="h59">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#59</span>
+            <h3 style="margin-top:4px;">Huan — La dispersion</h3>
+            <div class="label-mono no-caps">010011 · Inférieur: ☵ Kan · Supérieur: ☴ Xun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Les frontières rigides de l’ego et la glace fondent et rejoignent le courant.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h60">#60 Jie</a> · Opposé complet: <a href="#h55">#55 Feng</a></p>
+      </article>
+      <article class="inset-card" id="h60">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#60</span>
+            <h3 style="margin-top:4px;">Jie — La limitation / Mesure</h3>
+            <div class="label-mono no-caps">110010 · Inférieur: ☱ Dui · Supérieur: ☵ Kan</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Fixer des règles constructives et un rythme durable qui empêchent l’excès.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h59">#59 Huan</a> · Opposé complet: <a href="#h56">#56 Lü</a></p>
+      </article>
+      <article class="inset-card" id="h61">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#61</span>
+            <h3 style="margin-top:4px;">Zhong Fu — La vérité intérieure</h3>
+            <div class="label-mono no-caps">110011 · Inférieur: ☱ Dui · Supérieur: ☴ Xun</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Résonance parfaite entre l’ouverture et la sincérité intérieures et la confiance extérieure.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h62">#62 Xiao Guo</a> · Opposé complet: <a href="#h62">#62 Xiao Guo</a></p>
+      </article>
+      <article class="inset-card" id="h62">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#62</span>
+            <h3 style="margin-top:4px;">Xiao Guo — La prépondérance du petit</h3>
+            <div class="label-mono no-caps">001100 · Inférieur: ☶ Gen · Supérieur: ☳ Zhen</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Apporter un soin particulier aux petits détails plutôt que de faire de grands bonds.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h61">#61 Zhong Fu</a> · Opposé complet: <a href="#h61">#61 Zhong Fu</a></p>
+      </article>
+      <article class="inset-card" id="h63">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="68" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="54" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="40" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="26" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="12" width="27" height="7" rx="1" fill="var(--on-surface)"/></svg>
+          <div>
+            <span class="badge">#63</span>
+            <h3 style="margin-top:4px;">Ji Ji — Après l’accomplissement</h3>
+            <div class="label-mono no-caps">101010 · Inférieur: ☲ Li · Supérieur: ☵ Kan</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Un moment d’équilibre où tout est à sa place ; rester vigilant pour que le désordre ne revienne pas.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h64">#64 Wei Ji</a> · Opposé complet: <a href="#h64">#64 Wei Ji</a></p>
+      </article>
+      <article class="inset-card" id="h64">
+        <div class="row"><svg viewBox="0 0 80 96" aria-hidden="true"><rect x="8" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="82" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="68" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="54" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="40" width="64" height="7" rx="1" fill="var(--primary)"/><rect x="8" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="45" y="26" width="27" height="7" rx="1" fill="var(--on-surface)"/><rect x="8" y="12" width="64" height="7" rx="1" fill="var(--primary)"/></svg>
+          <div>
+            <span class="badge">#64</span>
+            <h3 style="margin-top:4px;">Wei Ji — Avant l’accomplissement</h3>
+            <div class="label-mono no-caps">010101 · Inférieur: ☵ Kan · Supérieur: ☲ Li</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.92rem;">Le seuil d’un nouveau cycle. Traverser le pont sans relâcher l’attention au dernier pas.</p>
+        <p class="label-mono no-caps">Jumeau du roi Wen: <a href="#h63">#63 Ji Ji</a> · Opposé complet: <a href="#h63">#63 Ji Ji</a></p>
+      </article>
+      </div>
+    </section>
+    <footer class="footer-note">
+      <span>Espace binaire à 6 bits du Yi King · hypercube Q₆ · symétries K₄ · homologie persistante de Vietoris-Rips. À des fins de divertissement et d’éducation. <a href="index.html">Simulateur</a> · <a href="about.html">Méthode & À propos</a> · <a href="privacy.html">Confidentialité</a></span>
+      <span class="label-mono">HOLO-TDA v3.0</span>
+    </footer>
+  </div>
+  <script src="../assets/ads.js"></script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Holo-TDA: Topological I Ching Simulator — Coin Toss, Q₆ Hypercube &amp; Persistent Homology</title>
+  <meta name="description" content="Cast an I Ching hexagram with the three-coin method and explore it mathematically: the 6-dimensional hypercube Q₆, Hamming distance, symmetries and Vietoris-Rips persistent homology.">
+  <link rel="canonical" href="https://ichingtda.github.io/">
+  <link rel="alternate" hreflang="en" href="https://ichingtda.github.io/">
+  <link rel="alternate" hreflang="tr" href="https://ichingtda.github.io/tr/">
+  <link rel="alternate" hreflang="es" href="https://ichingtda.github.io/es/">
+  <link rel="alternate" hreflang="de" href="https://ichingtda.github.io/de/">
+  <link rel="alternate" hreflang="fr" href="https://ichingtda.github.io/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://ichingtda.github.io/">
+  <meta property="og:url" content="https://ichingtda.github.io/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Holo-TDA: Topological I Ching Simulator">
+  <meta property="og:description" content="Cast an I Ching hexagram with the three-coin method and explore it mathematically: the 6-dimensional hypercube Q₆, Hamming distance, symmetries and Vietoris-Rips persistent homology.">
+  <meta name="theme-color" content="#0B0F19">
+  <meta name="google-adsense-account" content="ca-pub-5756197105285606">
+  <script>
+  (function () {
+    try {
+      var supported = ["tr","es","de","fr"];
+      var saved = localStorage.getItem('holo-lang');
+      var target = saved;
+      if (!target) {
+        var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+        for (var i = 0; i < list.length; i++) {
+          var c = String(list[i] || '').slice(0, 2).toLowerCase();
+          if (c === 'en' || supported.indexOf(c) >= 0) { target = c; break; }
+        }
+      }
+      if (target && supported.indexOf(target) >= 0) location.replace(target + '/' + location.hash);
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="page-grid">
+    <nav class="site-nav" aria-label="Site">
+      <a class="brand" href="index.html" aria-current="page">HOLO-TDA</a>
+      <a href="hexagrams.html">64 Hexagrams</a>
+      <a href="about.html">Method & About</a>
+      <a href="privacy.html">Privacy</a>
+      <label class="lang-picker"><span aria-hidden="true">🌐</span><span class="sr-only">Language</span>
+        <select aria-label="Language" onchange="try{localStorage.setItem('holo-lang',this.options[this.selectedIndex].getAttribute('data-lang'))}catch(e){};location.href=(this.value||'./')+location.hash"><option value="./" data-lang="en" selected>English</option><option value="tr/" data-lang="tr">Türkçe</option><option value="es/" data-lang="es">Español</option><option value="de/" data-lang="de">Deutsch</option><option value="fr/" data-lang="fr">Français</option></select>
+      </label>
+    </nav>
+
+    <header class="hero-header hero-intro">
+      <span class="kicker">HOLO-TDA // Q₆ HYPERCUBE · HAMMING · K₄ SYMMETRY · PERSISTENT HOMOLOGY</span>
+      <h1 class="hook-title">Ask the ancient I Ching a question — and watch the answer take shape in six dimensions.</h1>
+      <p class="hook-lead">Three coins, six tosses, about a minute. You get a classic I Ching reading to reflect on, plus something no oracle ever offered: a live map showing where your answer sits among all 64 possibilities, and how far it is from change.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-cta" onclick="startNow()">Start now — it’s free</button>
+        <button type="button" class="btn btn-amber" onclick="loadReferencePreset()">See an example first</button>
+      </div>
+      <ul class="trust-row">
+        <li>✓ Free, no sign-up</li>
+        <li>✓ Your question never leaves your browser</li>
+        <li>✓ Real math, honest about its limits</li>
+      </ul>
+
+      <section class="howto" aria-labelledby="howto-h">
+        <div class="howto-head">
+          <h2 id="howto-h">How to use it</h2>
+          <span class="badge is-amber">⏱ 3 steps · about 1 minute</span>
+        </div>
+        <ol class="howto-grid">
+          <li class="howto-card"><span class="howto-num">1</span><div><h3>Write your question</h3><p>Type what’s on your mind, or tap a ready-made example. Open questions (“How can I…?”) work better than yes/no.</p></div></li>
+          <li class="howto-card"><span class="howto-num">2</span><div><h3>Toss the coins 6 times</h3><p>Press “Toss” six times, or “Complete Remaining” to finish in one go. Each toss draws one line, from the bottom up.</p></div></li>
+          <li class="howto-card"><span class="howto-num">3</span><div><h3>Read your report</h3><p>Start with Layer 1: your hexagram, the one it is turning into, and what each means. Layers 2–3 show the math. Share the link or download the report.</p></div></li>
+        </ol>
+        <p class="howto-tip">💡 Just looking around? Press “See an example first” to open a finished report instantly.</p>
+      </section>
+
+      <nav class="stepper-bar" aria-label="Simulation steps">
+        <button type="button" id="pill-step-1" class="step-pill is-active" onclick="scrollToStep('step-1')"><span class="step-num">1</span><span>Question</span></button>
+        <button type="button" id="pill-step-2" class="step-pill" onclick="scrollToStep('step-2')"><span class="step-num">2</span><span>6 Coin Tosses</span></button>
+        <button type="button" id="pill-step-3" class="step-pill" onclick="scrollToStep('step-3')"><span class="step-num">3</span><span>3-Layer Report</span></button>
+      </nav>
+    </header>
+
+    <!-- AD 1: data-ad-slot = AdSense ad unit ID (empty = hidden) -->
+    <div class="ad-slot" data-ad-slot="" data-slot-name="top"></div>
+
+    <section id="step-1" aria-labelledby="step1-heading">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="badge">Step 01 // Question</span>
+          <h2 id="step1-heading">Clarify Your Question</h2>
+        </div>
+        <button type="button" class="help-trigger" onclick="toggleTooltip('tip-bohm')">? The implicate-order metaphor</button>
+      </div>
+      <div id="tip-bohm" class="tooltip-drawer" hidden><strong>As a metaphor:</strong> physicist David Bohm called the observed world the “explicate order” and the holistic structure beneath it the “implicate order”. Here we use that idea only as a storytelling image: your open question “collapses” into one of 64 possible states through the coin tosses. We do not claim any physical link between the coins and your question.</div>
+
+      <div class="split-grid" style="margin-top: var(--space-md);">
+        <div class="glass-panel">
+          <label class="input-label" for="intent-input">The question or situation on your mind</label>
+          <textarea id="intent-input" class="intent-textarea" maxlength="400" oninput="handleIntentChange(this.value)"></textarea>
+          <div class="chip-row">
+            <button type="button" class="intent-chip" onclick="applyIntentTemplate(0)">Persistence & Career</button>
+            <button type="button" class="intent-chip" onclick="applyIntentTemplate(1)">Inner Harmony & Outer Obstacles</button>
+            <button type="button" class="intent-chip" onclick="applyIntentTemplate(2)">Breaking a Loop</button>
+          </div>
+          <div id="q-check" class="q-check" role="alert" hidden>
+            <strong class="q-check-title">⚠ Your question could work better</strong>
+            <ul id="q-issues"></ul>
+            <span class="label-mono">Try one of these (click to use):</span>
+            <div id="q-suggestions" class="q-sugg-list"></div>
+            <div class="q-actions">
+              <button type="button" class="btn btn-ghost" onclick="proceedAnyway()">Continue with my question anyway</button>
+            </div>
+          </div>
+          <ul class="onboarding-list">
+            <li><span class="onboarding-bullet">01 //</span><span><strong>Ask an open question:</strong> instead of yes/no, ask how a process unfolds.</span></li>
+            <li><span class="onboarding-bullet">02 //</span><span><strong>Toss 6 times:</strong> each toss produces one line from the bottom (b₀) to the top (b₅); totals of 6 and 9 are changing lines.</span></li>
+            <li><span class="onboarding-bullet">03 //</span><span><strong>Read in 3 layers:</strong> symbolic text + real mathematical measurements.</span></li>
+          </ul>
+          <button type="button" class="btn" onclick="lockIntentionAndProceed()">Lock Question & Go to Step 2</button>
+          <div id="intent-status" class="status-msg" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="glass-panel is-purple">
+          <span class="label-mono neon-purple">Collapse Architecture</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">From Question to a Q₆ Vertex</h3>
+          <svg viewBox="0 0 380 260" width="100%" aria-hidden="true" style="display:block;">
+            <defs><marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--primary);"></path></marker></defs>
+            <circle cx="190" cy="64" r="46" fill="none" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"></circle>
+            <circle cx="190" cy="64" r="30" fill="none" stroke="var(--primary)" stroke-width="1.2" opacity="0.85"></circle>
+            <polygon points="190,26 223,83 157,83" fill="none" stroke="var(--secondary)" stroke-width="1" opacity="0.8"></polygon>
+            <text x="190" y="68" text-anchor="middle" fill="var(--on-surface)" font-family="Space Mono, monospace" font-size="11">QUESTION</text>
+            <line x1="150" y1="106" x2="178" y2="148" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="3 3"></line>
+            <line x1="230" y1="106" x2="202" y2="148" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="3 3"></line>
+            <line x1="190" y1="112" x2="190" y2="152" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#arrow-cyan)"></line>
+            <rect x="98" y="118" width="184" height="22" rx="3" fill="var(--surface-container-low)" stroke="var(--outline-variant)"></rect>
+            <text x="190" y="133" text-anchor="middle" fill="var(--primary)" font-family="Space Mono, monospace" font-size="10">6 TOSSES = 6 BITS</text>
+            <rect x="65" y="160" width="250" height="82" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.2"></rect>
+            <text x="190" y="182" text-anchor="middle" fill="var(--secondary)" font-family="Space Mono, monospace" font-size="11" font-weight="700">h ∈ Q₆ = {0,1}⁶</text>
+            <text x="190" y="202" text-anchor="middle" fill="var(--on-surface)" font-family="Inter, sans-serif" font-size="11">a hypercube with 64 vertices, 192 edges</text>
+            <text x="190" y="222" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Space Mono, monospace" font-size="10">changing lines: h' = h ⊕ u</text>
+          </svg>
+          <p class="disclaimer" style="margin-top: var(--space-sm);"><strong>Note:</strong> the mathematical values (bits, distances, symmetries, homology) are real computations. Hexagram readings are prompts for reflection inspired by traditional texts; they do not predict the future.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="step-2" aria-labelledby="step2-heading">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="badge is-amber">Step 02 // Binary Vector (b₀ → b₅)</span>
+          <h2 id="step2-heading">Toss the Coins Six Times</h2>
+        </div>
+        <span id="toss-counter-badge" class="badge"></span>
+      </div>
+
+      <div class="split-grid">
+        <div class="glass-panel is-amber">
+          <div class="coin-stage" aria-live="polite">
+            <div class="coin-unit"><svg id="coin-0" class="coin-svg" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2.5"></circle><rect x="30" y="30" width="20" height="20" fill="none" stroke="var(--primary)" stroke-width="1.8"></rect><text id="coin-0-txt" x="40" y="44" text-anchor="middle" fill="var(--on-surface)" font-family="Space Mono, monospace" font-size="12" font-weight="700">?</text></svg><span id="coin-0-lbl" class="coin-caption">—</span></div>
+            <div class="coin-unit"><svg id="coin-1" class="coin-svg" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2.5"></circle><rect x="30" y="30" width="20" height="20" fill="none" stroke="var(--primary)" stroke-width="1.8"></rect><text id="coin-1-txt" x="40" y="44" text-anchor="middle" fill="var(--on-surface)" font-family="Space Mono, monospace" font-size="12" font-weight="700">?</text></svg><span id="coin-1-lbl" class="coin-caption">—</span></div>
+            <div class="coin-unit"><svg id="coin-2" class="coin-svg" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2.5"></circle><rect x="30" y="30" width="20" height="20" fill="none" stroke="var(--primary)" stroke-width="1.8"></rect><text id="coin-2-txt" x="40" y="44" text-anchor="middle" fill="var(--on-surface)" font-family="Space Mono, monospace" font-size="12" font-weight="700">?</text></svg><span id="coin-2-lbl" class="coin-caption">—</span></div>
+          </div>
+          <div class="toss-controls">
+            <button type="button" id="btn-toss-one" class="btn btn-amber" onclick="tossCoinsOnce()"></button>
+            <button type="button" id="btn-toss-all" class="btn" onclick="completeAllTosses()">Complete Remaining</button>
+            <button type="button" class="btn btn-ghost" onclick="resetSimulation(this)">Reset Ritual</button>
+          </div>
+          <div class="last-toss-readout">
+            <div>
+              <span class="label-mono">Last Toss</span>
+              <div id="last-toss-desc" style="font-size: 0.92rem;"></div>
+            </div>
+            <span id="last-toss-sum" class="badge">—</span>
+          </div>
+          <div style="margin-top: var(--space-lg);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-xs);">
+              <span class="label-mono neon-cyan">Q₆ projection (column = number of 1s)</span>
+              <span id="q6-vector-readout" class="mono-val" style="font-size:0.85rem; color: var(--secondary);">h = (?,?,?,?,?,?)</span>
+            </div>
+            <div id="q6-viz-box" class="q6-viz-box">
+              <svg id="q6-hypercube-svg" viewBox="0 0 420 270" width="100%" aria-label="Projection of the 6-dimensional hypercube"></svg>
+            </div>
+            <p class="muted" style="font-size:0.82rem; margin-top: var(--space-xs);">Cyan: the cast vertex h and its neighbours. Amber: the path flipping each changing line in turn, ending at the target h'.</p>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div><span class="label-mono">Bottom to Top (b₀ → b₅)</span><h3 style="margin-top:2px;">Live Hexagram</h3></div>
+            <span id="collapse-state-badge" class="badge"></span>
+          </div>
+          <div id="hex-builder-stack" class="hex-stack"></div>
+          <div class="inset-card" style="margin-top: var(--space-md);">
+            <div class="label-mono" style="margin-bottom: var(--space-xs);">Encoding and probabilities (three coins)</div>
+            <div style="display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-xs); font-size:0.82rem; color: var(--on-surface-variant);">
+              <span><strong class="mono-val neon-amber">6</strong> = Old Yin, 0→1 · <span class="mono-val">1/8</span></span>
+              <span><strong class="mono-val">7</strong> = Young Yang, 1 · <span class="mono-val">3/8</span></span>
+              <span><strong class="mono-val">8</strong> = Young Yin, 0 · <span class="mono-val">3/8</span></span>
+              <span><strong class="mono-val neon-amber">9</strong> = Old Yang, 1→0 · <span class="mono-val">1/8</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AD 2 -->
+    <div class="ad-slot" data-ad-slot="" data-slot-name="middle"></div>
+
+    <section id="step-3" aria-labelledby="step3-heading">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="badge is-purple">Step 03 // Three-Layer Analysis</span>
+          <h2 id="step3-heading">3-Layer Report</h2>
+        </div>
+        <div class="hero-actions">
+          <button type="button" id="btn-share" class="btn btn-ghost" onclick="copyShareLink()" disabled>Copy Link</button>
+          <button type="button" id="btn-export-report" class="btn btn-ghost" onclick="exportReport()" disabled>Download Report (.txt)</button>
+        </div>
+      </div>
+      <div id="share-status" class="status-msg" role="status" aria-live="polite"></div>
+
+      <div id="report-pending-banner" class="glass-panel report-pending">
+        <div>
+          <span class="label-mono neon-amber">6 tosses not completed yet</span>
+          <p class="muted" style="margin-top: var(--space-xs);">The report opens here once all six tosses are done. You can also load the example.</p>
+        </div>
+        <button type="button" class="btn btn-amber" onclick="loadReferencePreset()">Open Example Report</button>
+      </div>
+
+      <div id="report-layers" class="layer-section" hidden>
+        <article class="glass-panel">
+          <div class="layer-header">
+            <div><span class="kicker">Layer 1 // Hexagrams</span><h3>Primary State, Changing Lines (XOR) and Target</h3></div>
+            <button type="button" class="help-trigger" onclick="toggleTooltip('tip-layer1')">? How to read</button>
+          </div>
+          <div id="tip-layer1" class="tooltip-drawer" hidden>The <strong>primary hexagram</strong> is read as a snapshot of the question right now. <strong>Changing lines</strong> (6 and 9) flip to their opposite; mathematically this XORs a vector u into h. The result is the <strong>target hexagram</strong>: h' = h ⊕ u. With no changing lines, u = 000000 and h' = h.</div>
+          <div class="metric-strip">
+            <div class="metric-tile"><div class="label-mono">Primary vector h</div><div id="l1-vector" class="val mono-val neon-cyan">—</div></div>
+            <div class="metric-tile"><div class="label-mono">Change vector u</div><div id="l1-xor" class="val mono-val neon-amber">—</div></div>
+            <div class="metric-tile"><div class="label-mono">d_H(h, h')</div><div id="l1-hamming" class="val mono-val neon-purple">—</div></div>
+            <div class="metric-tile"><div class="label-mono">Target h' = h ⊕ u</div><div id="l1-target-vec" class="val mono-val">—</div></div>
+          </div>
+          <div class="split-grid-even">
+            <div class="inset-card">
+              <div class="hex-card-header">
+                <div><span class="badge">Primary</span><h3 id="l1-primary-title" style="margin-top: var(--space-xs);">—</h3><div id="l1-primary-trigrams" class="label-mono no-caps" style="margin-top:4px;"></div></div>
+                <svg id="l1-primary-svg" class="hex-mini-svg" viewBox="0 0 80 96" aria-hidden="true"></svg>
+              </div>
+              <p id="l1-primary-desc" class="muted" style="font-size:0.93rem;"></p>
+              <p style="margin-top: var(--space-xs); font-size:0.85rem;"><a id="l1-primary-link" href="hexagrams.html">See on the hexagram page →</a></p>
+              <div id="l1-moving-breakdown" style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 1px solid var(--outline-variant);"></div>
+            </div>
+            <div class="inset-card">
+              <div class="hex-card-header">
+                <div><span class="badge is-amber">Target</span><h3 id="l1-target-title" style="margin-top: var(--space-xs);">—</h3><div id="l1-target-trigrams" class="label-mono no-caps" style="margin-top:4px;"></div></div>
+                <svg id="l1-target-svg" class="hex-mini-svg" viewBox="0 0 80 96" aria-hidden="true"></svg>
+              </div>
+              <p id="l1-target-desc" class="muted" style="font-size:0.93rem;"></p>
+              <p style="margin-top: var(--space-xs); font-size:0.85rem;"><a id="l1-target-link" href="hexagrams.html">See on the hexagram page →</a></p>
+              <div class="inset-card" style="margin-top: var(--space-md); background: var(--surface-container);">
+                <span class="label-mono neon-cyan">Together with your question</span>
+                <p id="l1-intent-text" style="font-size:0.88rem; margin-top:4px; color: var(--on-surface-variant);"></p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-panel is-purple">
+          <div class="layer-header">
+            <div><span class="kicker neon-purple">Layer 2 // Symmetry, Persistent Homology, Inner–Outer Harmony</span><h3>K₄ Symmetries, Persistence Barcode and Trigram Harmony</h3></div>
+            <button type="button" class="help-trigger" onclick="toggleTooltip('tip-layer2')">? What these measure</button>
+          </div>
+          <div id="tip-layer2" class="tooltip-drawer" hidden><strong>K₄ symmetries:</strong> turning the hexagram upside down (<code>rev</code>), inverting every line (<code>comp</code>), or both. These four operations form the Klein four-group; consecutive pairs in the King Wen sequence follow exactly this rule. <strong>Persistent homology:</strong> a small point cloud (h, intermediate states, h' and its twins) is taken with the Hamming metric; as ε grows, points merge (H₀) and loops appear and fill in (H₁). <strong>Inner–outer harmony:</strong> how many lines differ between the lower (inner) and upper (outer) trigram, 0–3.</div>
+          <div class="tri-grid">
+            <div class="inset-card">
+              <span class="label-mono neon-cyan">K₄ Klein Four-Group</span>
+              <h4 style="margin-top:4px; margin-bottom: var(--space-sm);">Twins and the King Wen Pair</h4>
+              <div id="l2-orbit-badge" class="badge" style="margin-bottom: var(--space-sm);">—</div>
+              <div style="display:grid; gap: var(--space-sm);">
+                <div class="metric-tile"><div class="label-mono">rev(h) — upside down</div><div id="l2-rev-val" class="mono-val neon-amber" style="font-weight:700; margin-top:2px;"></div><div id="l2-rev-bits" class="label-mono no-caps" style="margin-top:2px;"></div></div>
+                <div class="metric-tile"><div class="label-mono">comp(h) — full opposite</div><div id="l2-comp-val" class="mono-val neon-purple" style="font-weight:700; margin-top:2px;"></div><div id="l2-comp-bits" class="label-mono no-caps" style="margin-top:2px;"></div></div>
+                <div class="metric-tile"><div class="label-mono">comp(rev(h))</div><div id="l2-comprev-val" class="mono-val" style="font-weight:700; margin-top:2px;"></div><div id="l2-comprev-bits" class="label-mono no-caps" style="margin-top:2px;"></div></div>
+              </div>
+              <p id="l2-reverse-priority-note" class="muted" style="font-size:0.84rem; margin-top: var(--space-sm);"></p>
+            </div>
+            <div class="inset-card">
+              <span class="label-mono neon-amber">Vietoris-Rips Persistent Homology</span>
+              <h4 style="margin-top:4px;">Scale ε and Betti Numbers</h4>
+              <div class="slider-wrap">
+                <label class="label-mono" for="eps-slider">Filtration radius ε: <strong id="eps-readout" class="neon-cyan">1.0</strong></label>
+                <div class="slider-row"><input type="range" id="eps-slider" min="0" max="6" step="0.5" value="1" oninput="updateEpsilon(this.value)"></div>
+              </div>
+              <div class="metric-strip" style="margin-top:0;">
+                <div class="metric-tile"><div class="label-mono">β₀ (components)</div><div id="l2-h0-val" class="val mono-val neon-cyan">—</div></div>
+                <div class="metric-tile"><div class="label-mono">β₁ (loops)</div><div id="l2-h1-tda-val" class="val mono-val neon-amber">—</div></div>
+              </div>
+              <div class="viz-container"><svg id="barcode-svg" viewBox="0 0 320 145" width="100%" aria-label="Persistence barcode"></svg></div>
+              <p id="l2-tda-note" class="muted" style="font-size:0.84rem; margin-top: var(--space-sm);"></p>
+              <p class="label-mono no-caps" style="margin-top: var(--space-xs);">Point cloud: <span id="l2-cloud"></span></p>
+            </div>
+            <div class="inset-card">
+              <span class="label-mono neon-purple">Inner–Outer Harmony</span>
+              <h4 style="margin-top:4px; margin-bottom: var(--space-sm);">Difference Between Lower and Upper Trigram</h4>
+              <div class="viz-container" style="display:grid; place-items:center;"><svg id="sheaf-gauge-svg" viewBox="0 0 280 155" width="100%" aria-label="Inner–Outer Harmony"></svg></div>
+              <div id="l2-sheaf-mismatch-badge" class="badge is-amber" style="margin-top: var(--space-sm);">—</div>
+              <p id="l2-sheaf-desc" class="muted" style="font-size:0.86rem; margin-top: var(--space-xs);"></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-panel is-amber">
+          <div class="layer-header">
+            <div><span class="kicker neon-amber">Layer 3 // A Closed Path on Q₆</span><h3>Four-Step Loop: Try, Extend, Undo, Return</h3></div>
+            <button type="button" class="help-trigger" onclick="toggleTooltip('tip-layer3')">? What is this loop</button>
+          </div>
+          <div id="tip-layer3" class="tooltip-drawer" hidden>Changing two different lines (bᵢ and bⱼ) in turn and then undoing them traces a 4-step square on the hypercube that brings you back to where you started. If you have changing lines, the loop is built from them. Click the boxes to read each stop.</div>
+          <div class="split-grid">
+            <div class="cycle-container"><svg id="attractor-cycle-svg" viewBox="0 0 420 300" width="100%" aria-label="Four-Step Loop: Try, Extend, Undo, Return"></svg></div>
+            <div class="inset-card">
+              <span class="label-mono neon-amber">Selected Stop</span>
+              <h3 id="l3-node-title" style="margin-top: var(--space-xs);">—</h3>
+              <div id="l3-node-meta" class="label-mono no-caps" style="margin-top:4px;"></div>
+              <p id="l3-node-desc" class="muted" style="margin-top: var(--space-sm); font-size:0.93rem;"></p>
+              <div class="inset-card" style="background: var(--surface-container); margin-top: var(--space-md);">
+                <span class="label-mono neon-purple">Loop Summary</span>
+                <p id="l3-spiral-summary" class="muted" style="font-size:0.88rem; margin-top:4px;"></p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="ai-panel" class="glass-panel ai-panel">
+          <div class="layer-header">
+            <div><span class="kicker neon-cyan">Layer 4 // In Plain Language</span><h3>Have any AI explain this reading in everyday words</h3></div>
+            <span class="badge is-purple">Free · any AI</span>
+          </div>
+          <p class="muted" style="margin-top: var(--space-sm);">We’ve written a ready-made prompt that contains your question and all the results above. Paste it into any AI assistant you like and it will explain the reading in plain language: a short summary, what it suggests, questions to reflect on and one small step.</p>
+          <ol class="ai-steps">
+            <li><span class="howto-num">1</span><span>Press “Copy the prompt”</span></li>
+            <li><span class="howto-num">2</span><span>Open any AI assistant</span></li>
+            <li><span class="howto-num">3</span><span>Paste it (Ctrl+V) and send</span></li>
+          </ol>
+          <div class="hero-actions" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-cta" onclick="copyPrompt()">📋 Copy the prompt</button>
+          </div>
+          <div id="ai-status" class="status-msg" role="status" aria-live="polite"></div>
+          <div class="ai-open">
+            <span class="label-mono">Open an AI assistant (the prompt is copied automatically):</span>
+            <div class="ai-links">
+              <a class="btn btn-ghost" href="https://chatgpt.com/" target="_blank" rel="noopener" onclick="copyPrompt()">ChatGPT ↗</a>
+              <a class="btn btn-ghost" href="https://claude.ai/new" target="_blank" rel="noopener" onclick="copyPrompt()">Claude ↗</a>
+              <a class="btn btn-ghost" href="https://copilot.microsoft.com/" target="_blank" rel="noopener" onclick="copyPrompt()">Copilot ↗</a>
+              <a class="btn btn-ghost" href="https://chat.deepseek.com/" target="_blank" rel="noopener" onclick="copyPrompt()">DeepSeek ↗</a>
+              <a class="btn btn-ghost" href="https://gemini.google.com/" target="_blank" rel="noopener" onclick="copyPrompt()">Gemini ↗</a>
+            </div>
+            <p class="muted ai-small">These links simply open the services in a new tab; any other AI chat works too. Some services ask you to sign in.</p>
+          </div>
+          <details class="ai-prompt-details">
+            <summary>Show the prompt</summary>
+            <textarea id="ai-prompt" class="ai-prompt" rows="14" readonly></textarea>
+          </details>
+          <p class="disclaimer ai-small" style="margin-top: var(--space-md);"><strong>Privacy:</strong> this site sends nothing anywhere. The prompt includes your question; once you paste it into an AI service, that service’s own privacy policy applies. Avoid names and sensitive personal details.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- AD 3 -->
+    <div class="ad-slot" data-ad-slot="" data-slot-name="bottom"></div>
+
+    <section id="guide-section" aria-labelledby="guide-heading">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="badge">Reading Guide</span>
+          <h2 id="guide-heading">How to Interpret the Results</h2>
+        </div>
+      </div>
+      <div class="guide-grid">
+        <details class="guide-card" open><summary>1. Primary, target and changing lines</summary><div class="guide-body"><p><strong>Primary hexagram (h):</strong> the bottom 3 lines (lower trigram) stand for your inner attitude, the top 3 (upper trigram) for outer circumstances.</p><p><strong>Changing lines (6 and 9):</strong> lines that reach an extreme and turn into their opposite. Mathematically, the XOR vector u applied to h.</p><p><strong>Target hexagram (h' = h ⊕ u):</strong> the state the change leads to.</p></div></details>
+        <details class="guide-card" open><summary>2. Hamming distance and persistent homology</summary><div class="guide-body"><p><strong>d_H:</strong> the number of lines that differ between two hexagrams. 1 = a one-step transition, 6 = the full opposite.</p><p><strong>Barcode:</strong> each bar shows at which ε a topological feature is born and at which ε it dies. A long H₀ bar means a distant point joins late; an H₁ bar means the points form a ring for a while.</p></div></details>
+        <details class="guide-card" open><summary>3. The four-step loop</summary><div class="guide-body"><p>Trying two attitudes separately and undoing them is a way to see what each one changes. Every square face of Q₆ is such a “try–undo” loop.</p><p>For example, the first two changing lines of #32 Heng are b₁ and b₃: #32 → #62 Xiao Guo → #15 Qian → #46 Sheng → #32.</p></div></details>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>I Ching 6-bit binary space · Q₆ hypercube · K₄ symmetries · Vietoris-Rips persistent homology. For entertainment and education. <a href="index.html">Simulator</a> · <a href="about.html">Method & About</a> · <a href="privacy.html">Privacy</a></span>
+      <span class="label-mono">HOLO-TDA v3.0</span>
+    </footer>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/i18n/en.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/ads.js"></script>
+</body>
+</html>

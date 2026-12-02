@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Method &amp; About | Holo-TDA</title>
+  <meta name="description" content="The mathematics behind Holo-TDA: three-coin probabilities, the Q₆ hypercube, Hamming distance, K₄ symmetries and Vietoris-Rips persistent homology.">
+  <link rel="canonical" href="https://ichingtda.github.io/about.html">
+  <link rel="alternate" hreflang="en" href="https://ichingtda.github.io/about.html">
+  <link rel="alternate" hreflang="tr" href="https://ichingtda.github.io/tr/about.html">
+  <link rel="alternate" hreflang="es" href="https://ichingtda.github.io/es/about.html">
+  <link rel="alternate" hreflang="de" href="https://ichingtda.github.io/de/about.html">
+  <link rel="alternate" hreflang="fr" href="https://ichingtda.github.io/fr/about.html">
+  <link rel="alternate" hreflang="x-default" href="https://ichingtda.github.io/about.html">
+  <meta property="og:url" content="https://ichingtda.github.io/about.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="theme-color" content="#0B0F19">
+  <meta name="google-adsense-account" content="ca-pub-5756197105285606">
+  <script>
+  (function () {
+    try {
+      var supported = ["tr","es","de","fr"];
+      var saved = localStorage.getItem('holo-lang');
+      var target = saved;
+      if (!target) {
+        var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+        for (var i = 0; i < list.length; i++) {
+          var c = String(list[i] || '').slice(0, 2).toLowerCase();
+          if (c === 'en' || supported.indexOf(c) >= 0) { target = c; break; }
+        }
+      }
+      if (target && supported.indexOf(target) >= 0) location.replace(target + '/about.html' + location.hash);
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="page-grid">
+    <nav class="site-nav" aria-label="Site">
+      <a class="brand" href="index.html">HOLO-TDA</a>
+      <a href="hexagrams.html">64 Hexagrams</a>
+      <a href="about.html" aria-current="page">Method & About</a>
+      <a href="privacy.html">Privacy</a>
+      <label class="lang-picker"><span aria-hidden="true">🌐</span><span class="sr-only">Language</span>
+        <select aria-label="Language" onchange="try{localStorage.setItem('holo-lang',this.options[this.selectedIndex].getAttribute('data-lang'))}catch(e){};location.href=(this.value||'./')+location.hash"><option value="about.html" data-lang="en" selected>English</option><option value="tr/about.html" data-lang="tr">Türkçe</option><option value="es/about.html" data-lang="es">Español</option><option value="de/about.html" data-lang="de">Deutsch</option><option value="fr/about.html" data-lang="fr">Français</option></select>
+      </label>
+    </nav>
+    <article class="prose">
+      <header class="hero-header">
+        <span class="kicker">METHOD</span>
+        <h1>What this tool does — and doesn’t</h1>
+      </header>
+      <p class="disclaimer"><strong>In short:</strong> Holo-TDA treats the 64 hexagrams of the I Ching as 6-bit vectors and performs real mathematical computations on them. It is an educational and playful toy. It does not claim that the coin tosses are connected to your question or that it predicts the future. Please don’t base important decisions on it.</p>
+      <h2>1. The three-coin method</h2>
+      <p>Each toss uses three coins; tails count 2, heads count 3. The total is 6, 7, 8 or 9. With fair coins the probabilities are as follows (the browser’s cryptographic random number generator is used):</p>
+      <div class="table-wrap"><table class="prob"><thead><tr><th>Total</th><th>Name</th><th>Bit</th><th>Changes?</th><th>Probability</th></tr></thead><tbody><tr><td>6</td><td>Old Yin</td><td>0</td><td>Yes → 1</td><td>1/8</td></tr><tr><td>7</td><td>Young Yang</td><td>1</td><td>No</td><td>3/8</td></tr><tr><td>8</td><td>Young Yin</td><td>0</td><td>No</td><td>3/8</td></tr><tr><td>9</td><td>Old Yang</td><td>1</td><td>Yes → 0</td><td>1/8</td></tr></tbody></table></div>
+      <p>So each line changes with probability 1/4; the chance of no changing line at all in six lines is (3/4)⁶ ≈ 17.8%.</p>
+      <h2>2. The Q₆ hypercube, XOR and Hamming distance</h2>
+      <p>All six-bit strings form the set {0,1}⁶: 64 vertices. Connecting vertices that differ in exactly one bit gives the 6-dimensional hypercube Q₆ (64 · 6 / 2 = 192 edges). The changing lines give a vector u and the target hexagram is <code>h' = h ⊕ u</code>. The Hamming distance d_H between two hexagrams is the number of differing lines and equals the shortest path length in Q₆.</p>
+      <h2>3. K₄ symmetries and King Wen pairs</h2>
+      <p><code>rev</code> (turning upside down) and <code>comp</code> (inverting every line) commute and are their own inverses; together with the identity and <code>comp∘rev</code> they form the Klein four-group K₄. Every pair #1–#2, #3–#4, … #63–#64 in the King Wen sequence follows this rule: if a hexagram changes when turned upside down its twin is <code>rev(h)</code>, otherwise it is <code>comp(h)</code>. The simulator checks this rule for every result.</p>
+      <h2>4. Vietoris-Rips persistent homology</h2>
+      <p>For each result a small point cloud is built: the cast h, the intermediate states passed while flipping the changing lines one by one from the bottom up, h', and h’s three K₄ twins. The distance is the Hamming distance. For a given ε, points at distance ≤ ε are joined by edges and their triples are filled with triangles (the Vietoris-Rips complex, up to dimension 2). Persistence pairs are found by the standard column reduction of the boundary matrix over Z₂; each bar in the barcode shows the ε values at which a component (H₀) or a loop (H₁) is born and dies. Because distances are integers, changes happen only at whole numbers.</p>
+      <h2>5. Inner–outer harmony and the four-step loop</h2>
+      <p>Inner–outer harmony is the Hamming distance between the lower and the upper trigram (0–3). The four-step loop is a square face of Q₆ drawn by changing two lines in turn and undoing them. Both are simple, transparent measures meant to support the symbolic reading.</p>
+      <h2>6. What we don’t claim</h2>
+      <ul><li>David Bohm’s “implicate order” is used here only as a storytelling metaphor; no physical mechanism is proposed.</li><li>The topological measurements describe a small synthetic point cloud, not data about your personal situation.</li><li>Hexagram readings are prompts for reflection rooted in a cultural tradition; they are not medical, legal or financial advice.</li></ul>
+      <h2>Contact</h2>
+      <p>Suggestions and bug reports: <a href="mailto:ichingas747@gmail.com">ichingas747@gmail.com</a></p>
+    </article>
+    <footer class="footer-note">
+      <span>I Ching 6-bit binary space · Q₆ hypercube · K₄ symmetries · Vietoris-Rips persistent homology. For entertainment and education. <a href="index.html">Simulator</a> · <a href="about.html">Method & About</a> · <a href="privacy.html">Privacy</a></span>
+      <span class="label-mono">HOLO-TDA v3.0</span>
+    </footer>
+  </div>
+</body>
+</html>

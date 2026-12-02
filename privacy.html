@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy &amp; Cookie Policy | Holo-TDA</title>
+  <meta name="description" content="Holo-TDA privacy, data protection and cookie policy.">
+  <link rel="canonical" href="https://ichingtda.github.io/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://ichingtda.github.io/privacy.html">
+  <link rel="alternate" hreflang="tr" href="https://ichingtda.github.io/tr/privacy.html">
+  <link rel="alternate" hreflang="es" href="https://ichingtda.github.io/es/privacy.html">
+  <link rel="alternate" hreflang="de" href="https://ichingtda.github.io/de/privacy.html">
+  <link rel="alternate" hreflang="fr" href="https://ichingtda.github.io/fr/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://ichingtda.github.io/privacy.html">
+  <meta property="og:url" content="https://ichingtda.github.io/privacy.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="theme-color" content="#0B0F19">
+  <meta name="google-adsense-account" content="ca-pub-5756197105285606">
+  <script>
+  (function () {
+    try {
+      var supported = ["tr","es","de","fr"];
+      var saved = localStorage.getItem('holo-lang');
+      var target = saved;
+      if (!target) {
+        var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+        for (var i = 0; i < list.length; i++) {
+          var c = String(list[i] || '').slice(0, 2).toLowerCase();
+          if (c === 'en' || supported.indexOf(c) >= 0) { target = c; break; }
+        }
+      }
+      if (target && supported.indexOf(target) >= 0) location.replace(target + '/privacy.html' + location.hash);
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="page-grid">
+    <nav class="site-nav" aria-label="Site">
+      <a class="brand" href="index.html">HOLO-TDA</a>
+      <a href="hexagrams.html">64 Hexagrams</a>
+      <a href="about.html">Method & About</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <label class="lang-picker"><span aria-hidden="true">🌐</span><span class="sr-only">Language</span>
+        <select aria-label="Language" onchange="try{localStorage.setItem('holo-lang',this.options[this.selectedIndex].getAttribute('data-lang'))}catch(e){};location.href=(this.value||'./')+location.hash"><option value="privacy.html" data-lang="en" selected>English</option><option value="tr/privacy.html" data-lang="tr">Türkçe</option><option value="es/privacy.html" data-lang="es">Español</option><option value="de/privacy.html" data-lang="de">Deutsch</option><option value="fr/privacy.html" data-lang="fr">Français</option></select>
+      </label>
+    </nav>
+    <article class="prose">
+      <header class="hero-header">
+        <span class="kicker">PRIVACY · DATA PROTECTION · COOKIES</span>
+        <h1>Privacy & Cookie Policy</h1>
+        <p class="muted">Last updated: 2026-12-02</p>
+      </header>
+      <h2>Data controller</h2>
+      <p>This site is operated by <strong>Ahmet Selim Çalışkan</strong>. Contact: <a href="mailto:ichingas747@gmail.com">ichingas747@gmail.com</a>.</p>
+      <h2>Your questions and toss results</h2>
+      <p>The question you type and your coin-toss results are not sent to our server. They are stored only in your browser’s local storage (localStorage), and you can remove them by clearing your browser data. A link shared with “Copy Link” contains only the six toss totals, not your question.</p>
+      <h2>Advertising and cookies</h2>
+      <p>This site shows Google AdSense ads. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to this site and/or other sites on the Internet.</p>
+      <ul><li>You may opt out of personalised advertising in <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>.</li><li>How Google uses data: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites that use its services</a>.</li><li>You can also manage third-party advertising cookies at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>.</li></ul>
+      <p>Visitors from the European Economic Area, the United Kingdom and Switzerland are shown a Google-certified consent message for advertising cookies.</p>
+      <h2>Explaining the reading with an AI (optional)</h2>
+      <p>The “Copy the prompt” feature only copies text to your clipboard; this site does not send it anywhere. If you paste the prompt (which contains your question) into an AI service such as ChatGPT, Claude, Copilot, DeepSeek or Gemini, that service processes it under its own privacy policy.</p>
+      <h2>Fonts and hosting</h2>
+      <p>Fonts are loaded from Google Fonts, which transmits your IP address to Google. The site is served by a static hosting provider, which may keep access logs (IP address, date) for security purposes.</p>
+      <h2>Your rights</h2>
+      <p>Under applicable data protection laws (such as the GDPR and Turkey’s KVKK, Law No. 6698) you may ask whether your personal data is processed and request its correction or deletion by writing to the e-mail address above.</p>
+      <h2>Changes</h2>
+      <p>This policy may be updated; the current version is always on this page.</p>
+    </article>
+    <footer class="footer-note">
+      <span>I Ching 6-bit binary space · Q₆ hypercube · K₄ symmetries · Vietoris-Rips persistent homology. For entertainment and education. <a href="index.html">Simulator</a> · <a href="about.html">Method & About</a> · <a href="privacy.html">Privacy</a></span>
+      <span class="label-mono">HOLO-TDA v3.0</span>
+    </footer>
+  </div>
+</body>
+</html>

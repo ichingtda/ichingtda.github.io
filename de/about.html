@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Methode &amp; Über | Holo-TDA</title>
+  <meta name="description" content="Die Mathematik hinter Holo-TDA: Wahrscheinlichkeiten der drei Münzen, der Hyperwürfel Q₆, Hamming-Abstand, K₄-Symmetrien und Vietoris-Rips-persistente Homologie.">
+  <link rel="canonical" href="https://ichingtda.github.io/de/about.html">
+  <link rel="alternate" hreflang="en" href="https://ichingtda.github.io/about.html">
+  <link rel="alternate" hreflang="tr" href="https://ichingtda.github.io/tr/about.html">
+  <link rel="alternate" hreflang="es" href="https://ichingtda.github.io/es/about.html">
+  <link rel="alternate" hreflang="de" href="https://ichingtda.github.io/de/about.html">
+  <link rel="alternate" hreflang="fr" href="https://ichingtda.github.io/fr/about.html">
+  <link rel="alternate" hreflang="x-default" href="https://ichingtda.github.io/about.html">
+  <meta property="og:url" content="https://ichingtda.github.io/de/about.html">
+  <meta property="og:locale" content="de_DE">
+  <meta name="theme-color" content="#0B0F19">
+  <meta name="google-adsense-account" content="ca-pub-5756197105285606">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="page-grid">
+    <nav class="site-nav" aria-label="Site">
+      <a class="brand" href="index.html">HOLO-TDA</a>
+      <a href="hexagrams.html">64 Hexagramme</a>
+      <a href="about.html" aria-current="page">Methode & Über</a>
+      <a href="privacy.html">Datenschutz</a>
+      <label class="lang-picker"><span aria-hidden="true">🌐</span><span class="sr-only">Sprache</span>
+        <select aria-label="Sprache" onchange="try{localStorage.setItem('holo-lang',this.options[this.selectedIndex].getAttribute('data-lang'))}catch(e){};location.href=(this.value||'./')+location.hash"><option value="../about.html" data-lang="en">English</option><option value="../tr/about.html" data-lang="tr">Türkçe</option><option value="../es/about.html" data-lang="es">Español</option><option value="../de/about.html" data-lang="de" selected>Deutsch</option><option value="../fr/about.html" data-lang="fr">Français</option></select>
+      </label>
+    </nav>
+    <article class="prose">
+      <header class="hero-header">
+        <span class="kicker">METHODE</span>
+        <h1>Was dieses Werkzeug tut — und was nicht</h1>
+      </header>
+      <p class="disclaimer"><strong>Kurz gesagt:</strong> Holo-TDA behandelt die 64 Hexagramme des I Ging als 6-Bit-Vektoren und führt echte mathematische Berechnungen mit ihnen durch. Es ist ein lehrreiches und spielerisches Werkzeug. Es behauptet nicht, dass die Münzwürfe mit Ihrer Frage zusammenhängen oder die Zukunft vorhersagen. Bitte stützen Sie wichtige Entscheidungen nicht darauf.</p>
+      <h2>1. Die Drei-Münzen-Methode</h2>
+      <p>Bei jedem Wurf werden drei Münzen verwendet; Zahl zählt 2, Kopf zählt 3. Die Summe ist 6, 7, 8 oder 9. Bei fairen Münzen gelten folgende Wahrscheinlichkeiten (verwendet wird der kryptografische Zufallszahlengenerator des Browsers):</p>
+      <div class="table-wrap"><table class="prob"><thead><tr><th>Summe</th><th>Name</th><th>Bit</th><th>Wandelt sich?</th><th>Wahrscheinlichkeit</th></tr></thead><tbody><tr><td>6</td><td>Altes Yin</td><td>0</td><td>Ja → 1</td><td>1/8</td></tr><tr><td>7</td><td>Junges Yang</td><td>1</td><td>Nein</td><td>3/8</td></tr><tr><td>8</td><td>Junges Yin</td><td>0</td><td>Nein</td><td>3/8</td></tr><tr><td>9</td><td>Altes Yang</td><td>1</td><td>Ja → 0</td><td>1/8</td></tr></tbody></table></div>
+      <p>Jede Linie wandelt sich also mit Wahrscheinlichkeit 1/4; die Wahrscheinlichkeit, dass unter sechs Linien keine wandelnde ist, beträgt (3/4)⁶ ≈ 17,8 %.</p>
+      <h2>2. Der Hyperwürfel Q₆, XOR und Hamming-Abstand</h2>
+      <p>Alle Sechs-Bit-Folgen bilden die Menge {0,1}⁶: 64 Ecken. Verbindet man Ecken, die sich in genau einem Bit unterscheiden, entsteht der 6-dimensionale Hyperwürfel Q₆ (64 · 6 / 2 = 192 Kanten). Die wandelnden Linien ergeben einen Vektor u, und das Zielhexagramm ist <code>h' = h ⊕ u</code>. Der Hamming-Abstand d_H zwischen zwei Hexagrammen ist die Anzahl der verschiedenen Linien und entspricht der kürzesten Weglänge in Q₆.</p>
+      <h2>3. K₄-Symmetrien und King-Wen-Paare</h2>
+      <p><code>rev</code> (auf den Kopf stellen) und <code>comp</code> (alle Linien umkehren) kommutieren und sind zu sich selbst invers; zusammen mit der Identität und <code>comp∘rev</code> bilden sie die Kleinsche Vierergruppe K₄. Jedes Paar #1–#2, #3–#4, … #63–#64 der King-Wen-Folge gehorcht dieser Regel: Ändert sich ein Hexagramm beim Umdrehen, ist sein Zwilling <code>rev(h)</code>, sonst <code>comp(h)</code>. Der Simulator prüft diese Regel bei jedem Ergebnis.</p>
+      <h2>4. Vietoris-Rips-persistente Homologie</h2>
+      <p>Für jedes Ergebnis wird eine kleine Punktwolke gebildet: das geworfene h, die Zwischenzustände beim Umkehren der wandelnden Linien von unten nach oben, h' und die drei K₄-Zwillinge von h. Als Abstand dient der Hamming-Abstand. Für ein gegebenes ε werden Punkte mit Abstand ≤ ε durch Kanten verbunden und ihre Dreiergruppen mit Dreiecken gefüllt (der Vietoris-Rips-Komplex bis Dimension 2). Persistenzpaare ergeben sich aus der üblichen Spaltenreduktion der Randmatrix über Z₂; jeder Balken im Barcode zeigt, bei welchen ε-Werten eine Komponente (H₀) oder eine Schleife (H₁) entsteht und vergeht. Da die Abstände ganzzahlig sind, ändern sich die Werte nur bei ganzen Zahlen.</p>
+      <h2>5. Innen–Außen-Harmonie und die vierstufige Schleife</h2>
+      <p>Die Innen–Außen-Harmonie ist der Hamming-Abstand zwischen unterem und oberem Trigramm (0–3). Die vierstufige Schleife ist eine quadratische Fläche von Q₆, die durch abwechselndes Ändern und Zurücknehmen zweier Linien entsteht. Beides sind einfache, transparente Maße zur Unterstützung der symbolischen Deutung.</p>
+      <h2>6. Was wir nicht behaupten</h2>
+      <ul><li>David Bohms „implizite Ordnung“ dient hier nur als erzählerische Metapher; es wird kein physikalischer Mechanismus vorgeschlagen.</li><li>Die topologischen Messungen beschreiben eine kleine synthetische Punktwolke, keine Daten über Ihre persönliche Lage.</li><li>Hexagramm-Deutungen sind Denkanstöße aus einer kulturellen Tradition; sie sind keine medizinische, rechtliche oder finanzielle Beratung.</li></ul>
+      <h2>Kontakt</h2>
+      <p>Vorschläge und Fehlermeldungen: <a href="mailto:ichingas747@gmail.com">ichingas747@gmail.com</a></p>
+    </article>
+    <footer class="footer-note">
+      <span>Binärer 6-Bit-Raum des I Ging · Q₆-Hyperwürfel · K₄-Symmetrien · Vietoris-Rips-persistente Homologie. Zur Unterhaltung und Bildung. <a href="index.html">Simulator</a> · <a href="about.html">Methode & Über</a> · <a href="privacy.html">Datenschutz</a></span>
+      <span class="label-mono">HOLO-TDA v3.0</span>
+    </footer>
+  </div>
+</body>
+</html>
