@@ -29,6 +29,7 @@
           if (c === 'en' || supported.indexOf(c) >= 0) { target = c; break; }
         }
       }
+      var file = location.protocol === 'file:';
       if (target && supported.indexOf(target) >= 0) location.replace(target + '/about.html' + location.hash);
     } catch (e) {}
   })();
@@ -45,7 +46,7 @@
       <a href="about.html" aria-current="page">Method & About</a>
       <a href="privacy.html">Privacy</a>
       <label class="lang-picker"><span aria-hidden="true">🌐</span><span class="sr-only">Language</span>
-        <select aria-label="Language" onchange="try{localStorage.setItem('holo-lang',this.options[this.selectedIndex].getAttribute('data-lang'))}catch(e){};location.href=(this.value||'./')+location.hash"><option value="about.html" data-lang="en" selected>English</option><option value="tr/about.html" data-lang="tr">Türkçe</option><option value="es/about.html" data-lang="es">Español</option><option value="de/about.html" data-lang="de">Deutsch</option><option value="fr/about.html" data-lang="fr">Français</option></select>
+        <select aria-label="Language" onchange="try{localStorage.setItem('holo-lang',this.options[this.selectedIndex].getAttribute('data-lang'))}catch(e){};var u=this.value||'./';if(location.protocol==='file:'&&u.slice(-1)==='/')u+='index.html';location.href=u+location.hash"><option value="about.html" data-lang="en" selected>English</option><option value="tr/about.html" data-lang="tr">Türkçe</option><option value="es/about.html" data-lang="es">Español</option><option value="de/about.html" data-lang="de">Deutsch</option><option value="fr/about.html" data-lang="fr">Français</option></select>
       </label>
     </nav>
     <article class="prose">
