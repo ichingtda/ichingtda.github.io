@@ -16,6 +16,7 @@
   <meta property="og:locale" content="tr_TR">
   <meta name="theme-color" content="#0B0F19">
   <meta name="google-adsense-account" content="ca-pub-5756197105285606">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5756197105285606" crossorigin="anonymous"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -29,7 +30,7 @@
       <a href="about.html" aria-current="page">Yöntem & Hakkında</a>
       <a href="privacy.html">Gizlilik</a>
       <label class="lang-picker"><span aria-hidden="true">🌐</span><span class="sr-only">Dil</span>
-        <select aria-label="Dil" onchange="try{localStorage.setItem('holo-lang',this.options[this.selectedIndex].getAttribute('data-lang'))}catch(e){};location.href=(this.value||'./')+location.hash"><option value="../about.html" data-lang="en">English</option><option value="../tr/about.html" data-lang="tr" selected>Türkçe</option><option value="../es/about.html" data-lang="es">Español</option><option value="../de/about.html" data-lang="de">Deutsch</option><option value="../fr/about.html" data-lang="fr">Français</option></select>
+        <select aria-label="Dil" onchange="try{localStorage.setItem('holo-lang',this.options[this.selectedIndex].getAttribute('data-lang'))}catch(e){};var u=this.value||'./';if(location.protocol==='file:'&&u.slice(-1)==='/')u+='index.html';location.href=u+location.hash"><option value="../about.html" data-lang="en">English</option><option value="../tr/about.html" data-lang="tr" selected>Türkçe</option><option value="../es/about.html" data-lang="es">Español</option><option value="../de/about.html" data-lang="de">Deutsch</option><option value="../fr/about.html" data-lang="fr">Français</option></select>
       </label>
     </nav>
     <article class="prose">

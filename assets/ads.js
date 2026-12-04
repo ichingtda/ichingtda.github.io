@@ -23,11 +23,13 @@
     return;
   }
 
-  var sc = document.createElement('script');
-  sc.async = true;
-  sc.crossOrigin = 'anonymous';
-  sc.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
-  document.head.appendChild(sc);
+  if (!document.querySelector('script[src*="adsbygoogle.js"]')) { // the tag normally sits in <head> already
+    var sc = document.createElement('script');
+    sc.async = true;
+    sc.crossOrigin = 'anonymous';
+    sc.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
+    document.head.appendChild(sc);
+  }
 
   slots.forEach(function (s) {
     var slotId = s.getAttribute('data-ad-slot');
